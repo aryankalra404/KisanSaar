@@ -3,7 +3,7 @@
 **KisanSaar turns India's farmer helpline into an answer engine for every language and an early-warning radar for crop and livestock outbreaks.**
 
 > [!IMPORTANT]
-> **Status: pre-build design.** This is our BharatGen Embeddathon 2026 entry (Techfest, IIT Bombay). Under the rules, building starts at **6 pm IST on 16 Dec 2026**, so there is no code yet, and every result below is *pending*.
+> **Status: building.** This is our BharatGen Embeddathon 2026 entry (Techfest, IIT Bombay). The pipeline, search, radar, web app and evaluation scripts are built and run end to end on a development stand-in. Param 2 API access starts at **6 pm IST on 16 Dec 2026**; until it does, every result below is *pending*.
 
 The only AI model inside the product is **Param 2 Embedding**, used three ways: **search**, **grouping** and **trend detection**.
 
@@ -86,13 +86,33 @@ Everything after the embedding is plain code: cosine search, grouping, counting,
 - "N answers agree" counts past answers, not distinct experts.
 - Script ≠ language. Devanagari is split into Hindi and Marathi by state.
 - Some states (Odisha, Karnataka) mostly logged English answers, and low-resource languages may have few.
-- The radar signal is thin in the 1M-row copy (e.g. only 29 keyword hits for "lumpy"), so we add official data.gov.in rows for the showcase states. The data ends in 2024, so the radar replays history rather than showing today.
+- The radar signal is thin in the 1M-row copy (e.g. only 29 keyword hits for "lumpy"). It also holds **only 2–4 whole months per year** (e.g. 2022 = Feb, Apr, Sep, Oct), so Sep 2021 (pink bollworm), May 2020 (locust) and Jul 2018 (fall armyworm) are missing. We add official data.gov.in rows for the showcase states and months. The data ends in 2024, so the radar replays history rather than showing today.
 - The safety flag is rule-based and can miss unusual spellings.
 - The API ends at 6 pm IST on 17 Dec. After that, the live demo answers cached queries.
 
 ## Run it
 
-> **TODO (build window):** setup, `.env` (see `.env.example`), index build, run and deploy link.
+Python 3.11.
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env            # then fill PARAM2_API_URL and PARAM2_API_KEY
+
+python -m pipeline.download     # KCC parquet from Hugging Face -> data/raw/
+python -m pipeline.clean        # rule-based clean, dedupe, holdout, radar totals
+python -m pipeline.embed questions --workers 4   # MC-1, resumable: rerun to continue
+python -m pipeline.embed answers   --workers 4   # MC-2
+python -m pipeline.warm_cache   # MC-4: cache every example / demo / test query
+
+uvicorn app.main:app --port 8000   # open http://localhost:8000
+```
+
+Evaluation: `python -m eval.e1_retrieval`, `python -m eval.e4_system`, `python -m eval.e6_backtest` (tables are written to `eval/results/`).
+
+Without the API key, prefix the commands with `KISANSAAR_DEV_EMBED=1` to use a hashing stand-in (not a model, not cross-lingual). The page then shows a DEV MODE banner, and results go to the git-ignored `eval/results/dev/`.
+
+**Deploy link:** *TBD.*
 
 ## Repo
 

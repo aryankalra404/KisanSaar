@@ -8,10 +8,14 @@ The rules require the README to list every call the product makes to a model, an
 
 | ID | Input | When | Calls | Code location |
 |---|---|---|---|---|
-| MC-1 | KCC corpus questions, including extra data.gov.in rows | Offline index build | 1 per row, batched | *TBD (build)* |
-| MC-2 | KCC corpus answers (for Ask) | Offline index build | 1 per row, batched | *TBD* |
-| MC-3 | User text: Ask query, advisor query, radar problem description | Per request | **1** (0 if cached) | *TBD* |
-| MC-4 | Example, demo, test and radar queries | Offline cache warm-up and evaluation | 1 per query, batched | *TBD* |
+| MC-1 | KCC corpus questions (unique, normalised), including extra data.gov.in rows | Offline index build | 1 per unique question, batched (220,089 in the HF copy) | `pipeline/embed.py questions` → `app/param2.py:embed_texts` |
+| MC-2 | KCC corpus answers (unique texts, for Ask grouping) | Offline index build | 1 per unique answer, batched (265,181) | `pipeline/embed.py answers` → `app/param2.py:embed_texts` |
+| MC-3 | User text: Ask query, advisor query, radar problem description | Per request | **1** (0 if cached) | `app/main.py:_vector` → `app/param2.py:QueryCache.embed_query` |
+| MC-4 | Example, demo, test and radar queries | Offline cache warm-up and evaluation | 1 per query, batched | `pipeline/warm_cache.py`, `eval/e1_retrieval.py`, `eval/e6_backtest.py`, `eval/e4_system.py --live` → `app/param2.py` |
+
+**Development stand-in (not a model, never in the submission):** `app/dev_embed.py` is a hashing vectoriser over character n-grams, used only with `KISANSAAR_DEV_EMBED=1` before the API exists. The UI shows a DEV MODE banner while it is on, and dev vectors, caches and results are stored apart (`vectors/dev/`, `cache/queries-dev.sqlite`, `eval/results/dev/`).
+
+**Check:** `grep -rn "embed_texts\|Param2Client" app pipeline eval` lists every call site.
 
 **0 model calls:** answer grouping, script detection, safety flag, recency, filters, radar counting/normalising/z-scores, emerging-issues clustering (it reuses stored vectors), "find similar" from a result, "what experts advised" from the radar (it reuses the query vector), the BM25 baseline (evaluation only).
 
