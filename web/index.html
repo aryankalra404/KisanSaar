@@ -102,6 +102,7 @@ footer a { color: inherit; }
     <nav role="tablist">
       <button role="tab" id="tab-ask" aria-selected="true" onclick="showTab('ask')">Ask</button>
       <button role="tab" id="tab-radar" aria-selected="false" onclick="showTab('radar')">Radar</button>
+      <button role="tab" id="tab-emerging" aria-selected="false" onclick="showTab('emerging')">What's new</button>
     </nav>
   </header>
   <div id="banner"></div>
@@ -136,6 +137,22 @@ footer a { color: inherit; }
     <div id="radar-result"></div>
   </section>
 
+  <!-- EMERGING -->
+  <section id="panel-emerging" class="hidden">
+    <div class="card">
+      <strong>What suddenly grew in a state?</strong>
+      <p class="small muted" style="margin:4px 0 0">Groups one month's calls by meaning and compares each group with the same season in earlier years. Uses stored vectors only: 0 model calls.</p>
+      <div class="row">
+        <select id="em-state" aria-label="State"></select>
+        <select id="em-month" aria-label="Month"></select>
+        <label class="toggle"><input type="checkbox" id="em-problems" checked> Crop and livestock problems only</label>
+        <button class="btn" id="em-btn" onclick="doEmerging()" style="margin-left:auto">Show</button>
+      </div>
+      <div class="chips" id="em-examples"></div>
+    </div>
+    <div class="result" id="em-result"></div>
+  </section>
+
   <footer>
     Answers are real past replies from the <a href="https://data.gov.in" target="_blank" rel="noopener">Kisan Call Centre</a>
     (Ministry of Agriculture &amp; Farmers Welfare). They are historical and general, and don't replace your local KVK.
@@ -154,7 +171,7 @@ const title = (s) => String(s || "").toLowerCase().replace(/\b\w/g, (c) => c.toU
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const ym = (s) => { const [y, m] = s.split("-"); return `${MONTHS[+m - 1]} ${y}`; };
 const fmt = (n) => Number(n).toLocaleString("en-IN");
-let EX = { ask: [], radar: [] }, STATUS = {}, GEO = null, R = null, RSEL = { t: 0, s: null }, playTimer = null;
+let EM_STATES = null, EX = { ask: [], radar: [] }, STATUS = {}, GEO = null, R = null, RSEL = { t: 0, s: null }, playTimer = null;
 
 async function api(path, body) {
   const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
@@ -163,11 +180,12 @@ async function api(path, body) {
   return j;
 }
 function showTab(t) {
-  for (const x of ["ask", "radar"]) {
+  for (const x of ["ask", "radar", "emerging"]) {
     $("tab-" + x).setAttribute("aria-selected", x === t);
     $("panel-" + x).classList.toggle("hidden", x !== t);
   }
   if (t === "radar" && !GEO) loadGeo();
+  if (t === "emerging" && !EM_STATES) loadEmergingStates();
 }
 function errBox(el, msg) { el.innerHTML = `<div class="err">${esc(msg)}</div>`; }
 
@@ -193,12 +211,13 @@ async function init() {
 
 /* ---------------- ASK ---------------- */
 function askExample(i) { const e = EX.ask[i]; $("q").value = e.q; $("state").value = e.state || ""; doAsk(); }
-async function doAsk() {
-  const q = $("q").value.trim(); if (!q) return;
+async function doAsk(qid = null) {
+  const q = $("q").value.trim(); if (!q && qid === null) return;
   const out = $("ask-result"); $("ask-btn").disabled = true;
   out.innerHTML = `<div class="card muted">Searching past Kisan Call Centre answers…</div>`;
   try {
-    const r = await api("/api/ask", { q, state: $("state").value || null, crop: $("crop").value.trim() || null, advisor: $("advisor").checked });
+    const r = await api("/api/ask", { q, qid, state: $("state").value || null, crop: $("crop").value.trim() || null, advisor: $("advisor").checked });
+    if (qid !== null && !q) $("q").value = r.query || "";
     renderAsk(r);
   } catch (e) { errBox(out, e.message); }
   finally { $("ask-btn").disabled = false; }
@@ -263,12 +282,13 @@ function copyAnswer(btn) {
 /* ---------------- RADAR ---------------- */
 async function loadGeo() { GEO = await (await fetch("/web/india_states.geojson")).json(); if (R) drawRadar(); }
 function radarExample(i) { $("rq").value = EX.radar[i].q; doRadar(); }
-async function doRadar() {
-  const q = $("rq").value.trim(); if (!q) return;
+async function doRadar(qid = null) {
+  const q = $("rq").value.trim(); if (!q && qid === null) return;
   const out = $("radar-result"); $("radar-btn").disabled = true; stopPlay();
   out.innerHTML = `<div class="card muted" style="margin-top:16px">Counting matching calls across India…</div>`;
   try {
-    R = await api("/api/radar", { q });
+    R = await api("/api/radar", qid === null ? { q } : { qid });
+    if (qid !== null) $("rq").value = R.query;
     if (!GEO) await loadGeo();
     const observed = R.national.rate.map((x, t) => (x === null ? -1 : t)).filter((t) => t >= 0);
     R.observed = observed;
@@ -398,13 +418,59 @@ async function drill() {
   if (!RSEL.s) { $("drill-title").textContent = `Click a state to see its matching calls for ${ym(R.months[t])}`; $("drill").innerHTML = ""; return; }
   $("drill-title").textContent = `Matching calls: ${title(RSEL.s)}, ${ym(R.months[t])}`;
   try {
-    const d = await api(`/api/radar/calls?q=${encodeURIComponent(R.query)}&state=${encodeURIComponent(RSEL.s)}&year=${y}&month=${m}`);
+    const src = R.qid !== null && R.qid !== undefined ? `qid=${R.qid}` : `q=${encodeURIComponent(R.query)}`;
+    const d = await api(`/api/radar/calls?${src}&state=${encodeURIComponent(RSEL.s)}&year=${y}&month=${m}`);
     $("drill").innerHTML = d.calls.length ? `<table><thead><tr><th>Question (as logged)</th><th>District</th><th class="num">Calls</th><th class="num">Similarity</th></tr></thead><tbody>${d.calls.map((c) => `<tr><td>${esc(c.question)}</td><td>${esc(c.district)}</td><td class="num">${c.calls}</td><td class="num">${c.score.toFixed(2)}</td></tr>`).join("")}</tbody></table>` : `<p class="muted">No matching calls this month.</p>`;
   } catch (e) { $("drill").textContent = e.message; }
 }
 function adviseFromRadar() {
-  $("q").value = R.query; $("state").value = RSEL.s || ""; showTab("ask"); doAsk();
+  $("q").value = R.query; $("state").value = RSEL.s || ""; showTab("ask"); doAsk(R.qid ?? null);
 }
+
+/* ---------------- WHAT'S NEW (emerging issues) ---------------- */
+const EM_EXAMPLES = [["RAJASTHAN", 2020, 7, "Rajasthan, Jul 2020"], ["GUJARAT", 2022, 9, "Gujarat, Sep 2022"], ["PUNJAB", 2023, 11, "Punjab, Nov 2023"]];
+async function loadEmergingStates() {
+  try {
+    EM_STATES = await api("/api/emerging/states");
+    $("em-state").innerHTML = EM_STATES.map((s, i) => `<option value="${i}">${esc(s.name)}</option>`).join("");
+    $("em-state").onchange = fillEmMonths; fillEmMonths();
+    $("em-examples").innerHTML = EM_EXAMPLES.filter(([k]) => EM_STATES.some((s) => s.key === k))
+      .map(([k, y, m, l], i) => `<button class="chip" onclick="emExample(${i})"><b>Replay</b>${esc(l)}</button>`).join("");
+  } catch (e) { errBox($("em-result"), e.message); }
+}
+function fillEmMonths() {
+  const s = EM_STATES[+$("em-state").value];
+  $("em-month").innerHTML = s.months.map((m, i) => `<option value="${i}">${MONTHS[m.month - 1]} ${m.year}</option>`).join("");
+}
+function emExample(i) {
+  const [k, y, m] = EM_EXAMPLES[i], si = EM_STATES.findIndex((s) => s.key === k);
+  $("em-state").value = si; fillEmMonths();
+  $("em-month").value = EM_STATES[si].months.findIndex((x) => x.year === y && x.month === m);
+  doEmerging();
+}
+async function doEmerging() {
+  const s = EM_STATES[+$("em-state").value], m = s.months[+$("em-month").value], out = $("em-result");
+  $("em-btn").disabled = true; out.innerHTML = `<div class="card muted">Grouping ${fmt(m.total)} calls…</div>`;
+  try {
+    const r = await api(`/api/emerging?state=${encodeURIComponent(s.key)}&year=${m.year}&month=${m.month}&problems_only=${$("em-problems").checked}`);
+    const g = r.glass || {};
+    if (!r.issues.length) { out.innerHTML = `<div class="card muted">${esc(r.note || "Nothing stands out this month.")}</div>`; return; }
+    const head = `<div class="small muted">${esc(r.state_name)}, ${MONTHS[r.month - 1]} ${r.year}: ${fmt(g.calls_now)} calls in ${fmt(g.groups)} groups, compared with ${esc(g.baseline_kind)} (${g.baseline.map(ym).join(", ")}).
+      ${r.flagged ? `<strong>${r.flagged}</strong> group${r.flagged === 1 ? "" : "s"} grew sharply.` : "No group grew sharply; the largest rises are shown."}</div>`;
+    out.innerHTML = head + r.issues.map((x) => `<div class="card">
+      <div class="kicker" style="color:${x.flag ? "var(--critical)" : "var(--ink-2)"}">${x.flag ? "⚠ Grew sharply" : "Rising"} <span class="tag">×${x.lift} vs before</span> <span class="tag">score ${x.score}</span></div>
+      <div class="answer" style="font-size:20px">${esc(x.label)}</div>
+      <div class="meta"><strong>${fmt(x.calls)}</strong> calls this month (${x.per_1000} per 1,000) · before: ${x.per_1000_before} per 1,000${x.districts.length ? " · mostly " + esc(x.districts.map((d) => `${d.district} (${d.calls})`).join(", ")) : ""}</div>
+      ${x.examples.length ? `<div class="small muted" style="margin-top:6px">Also asked: ${x.examples.map((e) => `“${esc(e.question)}”`).join(" · ")}</div>` : ""}
+      <div class="row"><button class="btn ghost" onclick="emWatch(${x.qid}, '${esc(s.key)}')">Watch on the radar</button>
+        <button class="btn ghost" onclick="emAdvise(${x.qid}, '${esc(s.key)}')">What did experts advise?</button>
+        <span class="small muted">0 model calls</span></div></div>`).join("") +
+      `<p class="small muted">Model calls: <strong>0</strong> · ${g.latency_ms} ms · group similarity ≥ ${g.params.tau} · flagged at score ≥ ${g.params.z}, ×${g.params.lift} and ${g.params.min_count}+ calls. The label is the group's most typical real question, as logged.</p>`;
+  } catch (e) { errBox(out, e.message); }
+  finally { $("em-btn").disabled = false; }
+}
+function emWatch(qid, state) { $("rq").value = ""; showTab("radar"); doRadar(qid).then(() => { if (R && R.states.some((s) => s.key === state)) { RSEL.s = state; drawRadar(); } }); }
+function emAdvise(qid, state) { $("q").value = ""; $("state").value = state; showTab("ask"); doAsk(qid); }
 init().catch((e) => errBox($("ask-result"), "Could not reach the KisanSaar server: " + e.message));
 </script>
 </body>

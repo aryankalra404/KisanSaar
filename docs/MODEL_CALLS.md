@@ -17,7 +17,7 @@ The rules require the README to list every call the product makes to a model, an
 
 **Check:** `grep -rn "embed_texts\|Param2Client" app pipeline eval` lists every call site.
 
-**0 model calls:** answer grouping, script detection, safety flag, recency, filters, radar counting/normalising/z-scores, emerging-issues clustering (it reuses stored vectors), "find similar" from a result, "what experts advised" from the radar (it reuses the query vector), the BM25 baseline (evaluation only).
+**0 model calls:** answer grouping, script detection, safety flag, recency, filters, radar counting/normalising/z-scores, emerging-issues clustering (it reuses stored vectors), "find similar" from a result, "what experts advised" from the radar (it reuses the query vector), "Watch on the radar" / "What did experts advise?" from an emerging issue (`qid` requests use that past question's stored MC-1 vector: `app/main.py:_source`), the BM25 baseline (evaluation only).
 
 **Not used anywhere in the product:** LLMs or text generation, translation, speech-to-text or text-to-speech (including the browser Web Speech API), OCR, re-rankers, other embedding models, language-ID or transliteration models.
 

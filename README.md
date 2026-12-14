@@ -21,7 +21,7 @@ The only AI model inside the product is **Param 2 Embedding**, used three ways: 
 | **Assist** | KCC advisors | Advisor mode: English question + farmer's state → consensus answer in that state's language → copy. |
 | **Radar** | Agriculture officials, KVKs, state departments | Describe a problem in any language. See meaning-matched calls on an India map and timeline, normalised by call volume, with unusual spikes flagged. Jump to what experts advised for it. |
 
-Also: a **safety flag** for answers that name a banned or restricted pesticide (official CIB&RC list), a **glass-box panel** behind every result (matched calls, scores, crop, state, year, model calls used), and **emerging-issues discovery** per state.
+Also: a **safety flag** for answers that name a banned or restricted pesticide (official CIB&RC list), a **glass-box panel** behind every result (matched calls, scores, crop, state, year, model calls used), and a **"What's new" tab** (emerging issues): it groups one state-month's calls by meaning, compares each group with the same season in earlier years, and labels it with its most typical real question, using 0 model calls. Replaying Rajasthan in July 2020, it surfaces the locust control-room calls from Churu, Bikaner and Jodhpur.
 
 ### Worked example (illustrative mockup, not real output)
 
