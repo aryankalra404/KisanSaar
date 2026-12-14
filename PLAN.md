@@ -135,7 +135,7 @@ For 2 people: **A** (backend, search) and **B** (data, radar, evaluation, fronte
 
 The rules say *"You may plan your idea and sketch your design before the start. Building the product starts at 6 pm on 16 December."*
 
-**Ask in the Techfest portal's Doubt section** (email isn't answered):
+**Ask in the Techfest portal's Doubt section** (email isn't answered). A tightened, impact-ordered version is in [docs/PREP.md §3](docs/PREP.md#3-doubt-section-questions-ordered-by-impact):
 
 1. Can we download and explore public datasets before 6 pm, or must all data preparation happen inside the 24 hours?
 2. Are non-AI algorithms allowed inside the product: BM25, cosine grouping or k-means/agglomerative clustering, z-score anomaly detection, FAISS, and rule-based script detection?
@@ -150,11 +150,11 @@ The rules say *"You may plan your idea and sketch your design before the start. 
 
 - [ ] Attend the compulsory briefing on 16 Dec at 10 am, and write down the full scoring rubric here
 - [ ] Register on techfest.org before 16 Dec, 5 pm, and keep the Team ID. Decide solo or pair, and who is leader.
-- [ ] Sketch the UI on paper: Ask (box → consensus → alternatives → evidence) and Radar (map → timeline → evidence → "what experts advised")
+- [x] Sketch the UI: Ask (box → consensus → alternatives → evidence) and Radar (map → timeline → evidence → "what experts advised"). See [docs/PREP.md §4](docs/PREP.md#4-ui-sketches)
 - [ ] Install Python 3.11. Create Hugging Face (and Render) accounts. Register for a data.gov.in API key.
 - [ ] List 10 hero demo questions and 3 radar demo problems (after Q7)
-- [ ] Find the official CIB&RC banned-pesticide list URL
-- [ ] Look up the official report dates for the E6 events (lumpy 2022, pink bollworm, locust 2020, fall armyworm 2018–19) with sources
+- [x] Find the official CIB&RC banned-pesticide list URL: the list as on 31.03.2024, see [docs/PREP.md §2](docs/PREP.md#2-banned-and-restricted-pesticide-list-for-the-safety-flag)
+- [x] Look up the official report dates for the E6 events (lumpy 2022, pink bollworm, locust 2020, fall armyworm 2018–19) with sources: [docs/PREP.md §1](docs/PREP.md#1-official-dates-for-the-e6-radar-backtest). Two primary sources are still to find (Gujarat LSD first-detection date from PIB/DAHD, and the ICAR-NBAIR fall armyworm alert PDF).
 
 ## 9. Submission (by 5:30 pm on 17 Dec)
 
