@@ -76,7 +76,7 @@ Everything after the embedding is plain code: cosine search, grouping, counting,
 
 All hand judging happens on a small local page (`python -m eval.label_server`). E3 is blind: judges see answers A and B in random order.
 
-**Disclosure:** the E2 test questions were drafted with an AI assistant (outside the product) and checked by native speakers on the team. No AI tool judged any result.
+**Disclosure:** the E2 test questions were drafted with an AI assistant (outside the product). Native speakers on the team must check them before E2 results are reported *(not done yet)*. No AI tool judges any result.
 
 ## Data and credits
 
