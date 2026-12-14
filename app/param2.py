@@ -1,8 +1,8 @@
 """The ONLY place KisanSaar calls a model: Param 2 Embedding (BharatGen).
 
 Every model call in the product goes through `embed_texts` below, so
-`grep -rn "embed_texts\\|Param2Client" app pipeline eval` finds them all.
-See docs/MODEL_CALLS.md (MC-1 .. MC-4).
+`grep -rnE "embed_texts|Param2Client|embed_query|query_vectors" app pipeline eval`
+finds them all. See docs/MODEL_CALLS.md (MC-1 .. MC-5).
 
 The API shape is not public until 16 Dec, 6 pm IST. The request/response
 handling accepts the common shapes and is configured from .env:

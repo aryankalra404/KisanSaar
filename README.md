@@ -59,6 +59,7 @@ Everything after the embedding is plain code: cosine search, grouping, counting,
 | MC-2 | embed KCC answers | offline index build | once per row |
 | MC-3 | embed user text (Ask, advisor, radar) | per request | **1** (0 if cached) |
 | MC-4 | embed example, demo and test queries | offline cache and evaluation | once per query |
+| MC-5 | API smoke test (about 30 fixed probe texts) | once, at the start of the API window | ~30 requests |
 
 **Not used:** LLMs, translation, speech-to-text or text-to-speech (including the browser Web Speech API), OCR, re-rankers, language-ID models, other embedders.
 
@@ -107,6 +108,7 @@ cp .env.example .env            # then fill PARAM2_API_URL and PARAM2_API_KEY
 python -m pipeline.download     # KCC parquet from Hugging Face -> data/raw/
 python -m pipeline.datagov pull # extra KCC months from data.gov.in (needs DATAGOV_API_KEY; resumable)
 python -m pipeline.clean        # rule-based clean, dedupe, holdout, radar totals
+python -m pipeline.smoke        # MC-5: measure the API first (dimension, batch, prefixes)
 python -m pipeline.embed questions --workers 4   # MC-1, resumable: rerun to continue
 python -m pipeline.embed answers   --workers 4   # MC-2
 python -m pipeline.warm_cache   # MC-4: cache every example / demo / test query
@@ -116,12 +118,14 @@ uvicorn app.main:app --port 8000   # open http://localhost:8000
 
 Evaluation: see the run order at the top of [docs/EVALUATION.md](docs/EVALUATION.md). Tables are written to `eval/results/` and hand judgements to `eval/labels/`.
 
+Deploy: a Hugging Face Space (Docker) that downloads the built index from a private dataset repo at start-up (`pipeline/artifacts.py`, `pipeline/deploy_space.py`). Steps are in [docs/RUNBOOK.md](docs/RUNBOOK.md#by-1200-on-17-dec--deploy).
+
 Without the API key, prefix the commands with `KISANSAAR_DEV_EMBED=1` to use a hashing stand-in (not a model, not cross-lingual). The page then shows a DEV MODE banner, and results go to the git-ignored `eval/results/dev/`.
 
 **Deploy link:** *TBD.*
 
 ## Repo
 
-[PLAN.md](PLAN.md) (the living plan) · [docs/MODEL_CALLS.md](docs/MODEL_CALLS.md) · [docs/EVALUATION.md](docs/EVALUATION.md) · [official problem statement (PDF)](docs/BharatGen_Problem_Statement.pdf) · [CLAUDE.md](CLAUDE.md) (notes for coding agents)
+[PLAN.md](PLAN.md) (the living plan) · [docs/RUNBOOK.md](docs/RUNBOOK.md) (API-day steps) · [docs/MODEL_CALLS.md](docs/MODEL_CALLS.md) · [docs/EVALUATION.md](docs/EVALUATION.md) · [official problem statement (PDF)](docs/BharatGen_Problem_Statement.pdf) · [CLAUDE.md](CLAUDE.md) (notes for coding agents)
 
 **Licence:** to be decided. The data stays under its own terms.
