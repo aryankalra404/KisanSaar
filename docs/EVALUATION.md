@@ -66,4 +66,4 @@ For each known event, run problem watch over the historical data **as if live** 
 | Locust 2020 *(check it is in the data)* | Rajasthan | TBD | — | — | — | — |
 | Fall armyworm 2018–19 *(check)* | Karnataka | TBD | — | — | — | — |
 
-**Caveat:** the HF copy is thin for this (only 29 keyword hits for "lumpy"). Say which rows came from the extra data.gov.in pull, and report low-n events honestly.
+**Caveat:** the HF copy is thin for this (only 29 keyword hits for "lumpy"). Say which rows came from the extra data.gov.in pull (`calls.parquet` has a `source` column: `huggingface` or `data.gov.in`), and report low-n events honestly.

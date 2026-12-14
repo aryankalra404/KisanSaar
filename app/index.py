@@ -6,6 +6,8 @@ float16 and are scored in float32 chunks to keep memory low. Rows that the
 """
 from __future__ import annotations
 
+import json
+
 from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
@@ -20,11 +22,18 @@ DATA = ROOT / "data"
 CHUNK = 32768
 
 
-def _load_vecs(name: str) -> tuple[np.ndarray | None, np.ndarray | None]:
+def _load_vecs(name: str, texts: pd.Series) -> tuple[np.ndarray | None, np.ndarray | None]:
     d = ROOT / "vectors" / ("dev" if dev_mode() else "param2")
-    vp, dp = d / f"{name}.f16.npy", d / f"{name}.done.npy"
+    vp, dp, mp = d / f"{name}.f16.npy", d / f"{name}.done.npy", d / f"{name}.json"
     if not vp.exists():
         return None, None
+    from pipeline.embed import text_hash  # same hash the embed job wrote
+
+    if json.loads(mp.read_text()).get("hash") != text_hash(texts.tolist()):
+        raise RuntimeError(
+            f"{vp} was built for a different corpus (clean.py was rerun). "
+            f"Run `python -m pipeline.embed {name}` to realign it first."
+        )
     return np.load(vp, mmap_mode="r"), np.load(dp)
 
 
@@ -46,8 +55,9 @@ class Index:
         answers = pd.read_parquet(DATA / "answers.parquet")
         calls = pd.read_parquet(DATA / "calls.parquet")
         totals = pd.read_parquet(DATA / "totals.parquet")
-        qvec, qdone = _load_vecs("questions")
-        avec, adone = _load_vecs("answers")
+        qvec, qdone = _load_vecs("questions", questions["question"])
+        texts = pd.read_parquet(DATA / "answer_texts.parquet")["answer"]
+        avec, adone = _load_vecs("answers", texts)
         if qvec is not None:  # load question vectors into RAM: they're scanned on every query
             qvec = np.ascontiguousarray(qvec)
         return cls(questions, answers, calls, totals, qvec, qdone, avec, adone)

@@ -100,6 +100,7 @@ pip install -r requirements.txt
 cp .env.example .env            # then fill PARAM2_API_URL and PARAM2_API_KEY
 
 python -m pipeline.download     # KCC parquet from Hugging Face -> data/raw/
+python -m pipeline.datagov pull # extra KCC months from data.gov.in (needs DATAGOV_API_KEY; resumable)
 python -m pipeline.clean        # rule-based clean, dedupe, holdout, radar totals
 python -m pipeline.embed questions --workers 4   # MC-1, resumable: rerun to continue
 python -m pipeline.embed answers   --workers 4   # MC-2

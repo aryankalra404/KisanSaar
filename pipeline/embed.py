@@ -11,6 +11,7 @@ vectors/<embedder>/<target>.f16.npy with a done-mask beside them.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -29,6 +30,41 @@ def vec_dir() -> Path:
     d = ROOT / "vectors" / ("dev" if dev_mode() else "param2")
     d.mkdir(parents=True, exist_ok=True)
     return d
+
+
+def text_hash(texts: list[str]) -> str:
+    h = hashlib.sha1()
+    for t in texts:
+        h.update(t.encode("utf-8", "replace") + b"\0")
+    return h.hexdigest()
+
+
+def realign(d: Path, target: str, texts: list[str]) -> None:
+    """The corpus changed (e.g. data.gov.in rows were added and clean.py rerun),
+    so ids moved. Carry every existing vector over to its text's new id; only
+    texts not seen before are left to embed. No model call is spent twice."""
+    vec_path, done_path, meta_path, keys_path = (d / f"{target}{s}" for s in (".f16.npy", ".done.npy", ".json", ".keys.parquet"))
+    meta = json.loads(meta_path.read_text())
+    if meta.get("hash") == text_hash(texts):
+        return
+    if not keys_path.exists():
+        raise SystemExit(f"{vec_path} has no text keys, so it can't be realigned. Delete {d} and re-embed.")
+    old = pd.read_parquet(keys_path)["text"].tolist()
+    old_vecs, old_done = np.load(vec_path, mmap_mode="r"), np.load(done_path)
+    pos = {t: i for i, t in enumerate(old)}
+    new_vecs = np.zeros((len(texts), old_vecs.shape[1]), np.float16)
+    new_done = np.zeros(len(texts), bool)
+    for j, t in enumerate(texts):
+        i = pos.get(t)
+        if i is not None and old_done[i]:
+            new_vecs[j] = old_vecs[i]
+            new_done[j] = True
+    del old_vecs
+    np.save(vec_path, new_vecs)
+    np.save(done_path, new_done)
+    pd.DataFrame({"text": texts}).to_parquet(keys_path, index=False)
+    meta_path.write_text(json.dumps({**meta, "rows": len(texts), "hash": text_hash(texts)}))
+    print(f"realigned {target}: kept {new_done.sum():,} of {len(old):,} old vectors; {len(texts) - new_done.sum():,} texts to embed")
 
 
 def load_target(target: str) -> tuple[list[str], np.ndarray]:
@@ -60,6 +96,8 @@ def main() -> None:
         order = order[: args.limit]
     d = vec_dir()
     vec_path, done_path, meta_path = d / f"{args.target}.f16.npy", d / f"{args.target}.done.npy", d / f"{args.target}.json"
+    if vec_path.exists():
+        realign(d, args.target, texts)
 
     done = np.load(done_path) if done_path.exists() else np.zeros(n, dtype=bool)
     todo = order[~done[order]]
@@ -82,7 +120,8 @@ def main() -> None:
             if vecs is None:  # dimension is known only after the first call
                 dim = results[0].shape[1]
                 vecs = np.lib.format.open_memmap(vec_path, mode="w+", dtype=np.float16, shape=(n, dim))
-                meta_path.write_text(json.dumps({"dim": dim, "embedder": embedder_name(), "rows": n}))
+                meta_path.write_text(json.dumps({"dim": dim, "embedder": embedder_name(), "rows": n, "hash": text_hash(texts)}))
+                pd.DataFrame({"text": texts}).to_parquet(d / f"{args.target}.keys.parquet", index=False)
             for b, v in zip(batches, results):
                 vecs[b] = v.astype(np.float16)
                 done[b] = True

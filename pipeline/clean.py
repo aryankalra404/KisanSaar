@@ -8,7 +8,7 @@ Outputs (all in data/, git-ignored):
   answer_texts.parquet   one row per unique answer text (tid)  -> MC-2
   answers.parquet        one row per unique (qid, answer) pair, with the
                           number of calls that gave it (count)    -> Ask (MC-2)
-  holdout.parquet        2,000 rows held out for evaluation (E1)
+  holdout.parquet        ~2,000 rows held out for evaluation (E1), chosen by content hash
   totals.parquet         ALL raw calls counted by state x year x month
                           (the radar's normalisation denominator)
 """
@@ -25,8 +25,9 @@ from app.lang import detect_script, script_to_lang
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw" / "data" / "train-00000-of-00001.parquet"
+DATAGOV = ROOT / "data" / "datagov"  # complete state-months from pipeline/datagov.py
 OUT = ROOT / "data"
-HOLDOUT_N = 2000
+HOLDOUT_FRAC = 2560 / 519_312  # about 2,000 distinct held-out rows from the HF copy
 SEED = 42
 
 DROP_QTYPES = {"Weather", "Market Information"}
@@ -72,10 +73,30 @@ def is_mojibake(a: str) -> bool:
     return a.count("?") >= 6 and a.count("?") > 0.3 * len(a.replace(" ", ""))
 
 
+def load_raw() -> pd.DataFrame:
+    """The Hugging Face copy, with any complete state-months pulled from
+    data.gov.in used INSTEAD of the HF rows for that state-month (the HF
+    copy is a subset of the same source, so adding both would double count)."""
+    df = pd.read_parquet(RAW)
+    df["source"] = "huggingface"
+    files = sorted(DATAGOV.glob("*.parquet")) if DATAGOV.exists() else []
+    if not files:
+        return df
+    extra = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
+    extra["StateName"] = extra["StateName"].str.upper()
+    pulled = set(zip(extra["StateName"], extra["year"].astype(int), extra["month"].astype(int)))
+    key = list(zip(df["StateName"].fillna("NA").str.strip().str.upper(), df["year"].astype(int), df["month"].astype(int)))
+    replaced = pd.Series([k in pulled for k in key], index=df.index)
+    print(f"data.gov.in: {len(files)} state-months, {len(extra):,} calls (replacing {int(replaced.sum()):,} HF rows)")
+    return pd.concat([df[~replaced], extra[df.columns.intersection(extra.columns)]], ignore_index=True)
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
-    df = pd.read_parquet(RAW)
+    df = load_raw()
     n_raw = len(df)
+    for col in ("QueryText", "KccAns", "QueryType", "Crop"):
+        df[col] = df[col].fillna("").astype(str)
     df["StateName"] = df["StateName"].fillna("NA").str.strip().str.upper()
     df["DistrictName"] = df["DistrictName"].fillna("NA").str.strip().str.upper()
 
@@ -106,7 +127,7 @@ def main() -> None:
     qcodes, qtext = pd.factorize(df["question"])
     df["qid"] = qcodes.astype(np.int32)
     questions = pd.DataFrame({"qid": np.arange(len(qtext), dtype=np.int32), "question": qtext})
-    calls = df[["qid", "StateName", "DistrictName", "Crop", "QueryType", "year", "month"]].rename(
+    calls = df[["qid", "StateName", "DistrictName", "Crop", "QueryType", "year", "month", "source"]].rename(
         columns={"StateName": "state", "DistrictName": "district", "Crop": "crop", "QueryType": "qtype"}
     )
 
@@ -119,9 +140,15 @@ def main() -> None:
     ].copy()
     n_a = len(a)
 
-    rng = np.random.default_rng(SEED)
-    hold_idx = rng.choice(a.index.values, size=HOLDOUT_N, replace=False)
-    holdout = a.loc[hold_idx]
+    # Holdout: every row whose content hash falls below a fixed threshold. It
+    # depends only on the call's own content, not on which other rows exist, so
+    # pulling data.gov.in months (which contain the same calls as the HF copy)
+    # keeps the same calls held out and only adds a proportional few new ones.
+    h = pd.util.hash_pandas_object(
+        a[["StateName", "QueryText", "KccAns", "year", "month"]], index=False, hash_key=f"kisansaar{SEED:07d}"
+    ).to_numpy()
+    hold_idx = a.index[h < np.uint64(int(HOLDOUT_FRAC * 2**64))]
+    holdout = a.loc[hold_idx].drop_duplicates(["QueryText", "KccAns"])
     a = a.drop(index=hold_idx)
     # Keep held-out questions out of the Ask index entirely (no leakage).
     a = a[~a["qid"].isin(set(holdout["qid"]))]
