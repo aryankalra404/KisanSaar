@@ -1,0 +1,21 @@
+{
+  "ask": [
+    {"q": "ਕਣਕ ਦੇ ਪੱਤੇ ਪੀਲੇ ਪੈ ਰਹੇ ਹਨ", "lang": "ਪੰਜਾਬੀ", "state": "PUNJAB", "en": "My wheat leaves are turning yellow"},
+    {"q": "गेहूं की पत्तियां पीली हो रही हैं", "lang": "हिंदी", "state": "UTTAR PRADESH", "en": "Wheat leaves are turning yellow"},
+    {"q": "कापसावर गुलाबी बोंडअळी", "lang": "मराठी", "state": "MAHARASHTRA", "en": "Pink bollworm on cotton"},
+    {"q": "મરચીમાં થ્રીપ્સનું નિયંત્રણ કેવી રીતે કરવું", "lang": "ગુજરાતી", "state": "GUJARAT", "en": "How to control thrips in chilli"},
+    {"q": "நெல் பயிரில் குலை நோய் கட்டுப்பாடு", "lang": "தமிழ்", "state": "TAMILNADU", "en": "Controlling blast disease in paddy"},
+    {"q": "పత్తిలో గులాబీ రంగు పురుగు నివారణ", "lang": "తెలుగు", "state": "TELANGANA", "en": "Controlling pink bollworm in cotton"},
+    {"q": "ধানের পাতা হলুদ হয়ে যাচ্ছে", "lang": "বাংলা", "state": "WEST BENGAL", "en": "Paddy leaves are turning yellow"},
+    {"q": "ಮೆಕ್ಕೆಜೋಳದಲ್ಲಿ ಸೈನಿಕ ಹುಳು ನಿಯಂತ್ರಣ", "lang": "ಕನ್ನಡ", "state": "KARNATAKA", "en": "Controlling armyworm in maize"},
+    {"q": "gehu me peela pan", "lang": "Hinglish", "state": "HARYANA", "en": "Yellowing in wheat (romanised Hindi)"},
+    {"q": "tamatar me fal chedak keet ka ilaj", "lang": "Hinglish", "state": "UTTAR PRADESH", "en": "Treatment for fruit borer in tomato (romanised Hindi)"},
+    {"q": "how to check PM Kisan installment status", "lang": "English", "state": "", "en": "PM-KISAN payment status"}
+  ],
+  "radar": [
+    {"q": "गाय के शरीर पर गांठें", "lang": "हिंदी", "en": "Lumps on a cow's body (lumpy skin disease)"},
+    {"q": "pink bollworm attack in cotton", "lang": "English", "en": "Pink bollworm in cotton"},
+    {"q": "टिड्डी दल का हमला", "lang": "हिंदी", "en": "Locust swarm attack"},
+    {"q": "fall armyworm in maize", "lang": "English", "en": "Fall armyworm in maize"}
+  ]
+}

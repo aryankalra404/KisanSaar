@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KisanSaar · किसानसार</title>
+<meta name="description" content="Ask farming questions in any Indian language and get the advice most Kisan Call Centre experts gave. Watch crop and livestock problems across India.">
+<style>
+:root {
+  color-scheme: light;
+  --page: #f6f7f4; --surface: #ffffff; --ink: #191919; --ink-2: #5f6360; --hair: #e4e6e1; --axis: #c2c2c2;
+  --brand: #11713a; --brand-ink: #ffffff; --brand-soft: #e6f2ea;
+  --seq-100:#cce3fd; --seq-200:#9dc8f7; --seq-300:#6aabf1; --seq-400:#338ced; --seq-500:#2370cd; --seq-600:#1757ac; --seq-700:#0e3d7e;
+  --nodata: #eeeeec; --critical: #dc3c3d; --critical-soft: #fdecec; --warning: #fbb315; --warning-soft: #fff6e0; --warning-ink: #7a5200;
+  --bar: #257de0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0f110f; --surface: #191919; --ink: #efefef; --ink-2: #a2a6a2; --hair: #303030; --axis: #474747;
+    --brand: #3fae6a; --brand-ink: #0b0b0b; --brand-soft: #1b2a20;
+    --seq-100:#1a2a40; --seq-200:#0f4a96; --seq-300:#1757ac; --seq-400:#2370cd; --seq-500:#338ced; --seq-600:#6aabf1; --seq-700:#b6d5f8;
+    --nodata: #2a2a2a; --critical-soft: #3a1a1a; --warning-soft: #33280d; --warning-ink: #fbd27a;
+    --bar: #338ced;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 48px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 18px 0 14px; }
+.logo { font-weight: 700; font-size: 22px; letter-spacing: -0.01em; }
+.logo small { display: block; font-weight: 400; font-size: 14px; color: var(--ink-2); }
+nav { margin-left: auto; display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--hair); border-radius: 999px; padding: 4px; }
+nav button { border: 0; background: none; padding: 8px 18px; border-radius: 999px; cursor: pointer; font-weight: 600; color: var(--ink-2); }
+nav button[aria-selected="true"] { background: var(--brand); color: var(--brand-ink); }
+.banner { border-radius: 10px; padding: 10px 14px; margin: 0 0 14px; font-size: 15px; }
+.banner.dev { background: var(--warning-soft); color: var(--warning-ink); border: 1px solid var(--warning); }
+.card { background: var(--surface); border: 1px solid var(--hair); border-radius: 14px; padding: 18px; }
+.ask-box textarea { width: 100%; min-height: 84px; resize: vertical; border: 1.5px solid var(--hair); border-radius: 12px; padding: 12px 14px; font-size: 20px; background: var(--page); }
+.ask-box textarea:focus, input:focus, select:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+select, input[type=text] { border: 1px solid var(--hair); background: var(--surface); border-radius: 10px; padding: 9px 10px; min-width: 0; }
+.btn { border: 0; background: var(--brand); color: var(--brand-ink); padding: 11px 22px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+.btn:disabled { opacity: .55; cursor: progress; }
+.btn.ghost { background: none; color: var(--brand); border: 1.5px solid var(--brand); padding: 8px 14px; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--ink-2); cursor: pointer; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip { border: 1px solid var(--hair); background: var(--surface); border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 15px; }
+.chip b { font-weight: 600; color: var(--ink-2); margin-right: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+.chip:hover { border-color: var(--brand); }
+.muted { color: var(--ink-2); }
+.small { font-size: 14px; }
+.hidden { display: none !important; }
+.result { margin-top: 16px; display: grid; gap: 12px; }
+.consensus { border: 2px solid var(--brand); }
+.kicker { font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--brand); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tag { font-size: 12px; font-weight: 600; border-radius: 6px; padding: 2px 7px; background: var(--brand-soft); color: var(--brand); text-transform: none; letter-spacing: 0; }
+.answer { font-size: 22px; line-height: 1.55; margin: 10px 0 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.meta { font-size: 15px; color: var(--ink-2); }
+.meta strong { color: var(--ink); }
+.flag { border-radius: 12px; padding: 12px 14px; display: flex; gap: 10px; }
+.flag.red { background: var(--critical-soft); border: 1.5px solid var(--critical); }
+.flag.amber { background: var(--warning-soft); border: 1.5px solid var(--warning); }
+.flag .ic { font-size: 20px; line-height: 1.2; }
+.alt { cursor: pointer; }
+.alt .answer { font-size: 17px; margin: 4px 0; }
+details summary { cursor: pointer; font-weight: 600; color: var(--brand); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+th { color: var(--ink-2); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.err { background: var(--critical-soft); border: 1px solid var(--critical); border-radius: 10px; padding: 12px 14px; }
+/* Radar */
+.radar-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; margin-top: 16px; }
+@media (max-width: 820px) { .radar-grid { grid-template-columns: 1fr; } nav { margin-left: 0; } }
+#map svg { width: 100%; height: auto; display: block; }
+#map path { stroke: var(--surface); stroke-width: .6; cursor: pointer; }
+#map path:hover { stroke: var(--ink); stroke-width: 1.2; }
+#map path.sel { stroke: var(--ink); stroke-width: 2; }
+#map path.spike { stroke: var(--critical); stroke-width: 2.4; }
+.legend { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); flex-wrap: wrap; }
+.legend .ramp { display: flex; height: 10px; width: 150px; border-radius: 3px; overflow: hidden; }
+.legend .ramp i { flex: 1; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; }
+.month-ctl { display: flex; align-items: center; gap: 8px; }
+.month-ctl input[type=range] { flex: 1; accent-color: var(--brand); }
+.month-label { font-weight: 700; min-width: 86px; text-align: center; font-variant-numeric: tabular-nums; }
+.spike-row { cursor: pointer; }
+.spike-row:hover { background: var(--brand-soft); }
+.zcell { color: var(--critical); font-weight: 700; }
+#timeline svg { width: 100%; height: 180px; display: block; }
+.tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 13px; padding: 7px 9px; border-radius: 8px; z-index: 10; max-width: 260px; line-height: 1.35; }
+footer { margin-top: 36px; font-size: 13px; color: var(--ink-2); }
+footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">KisanSaar · किसानसार<small>Kisan Call Centre answers for every language, and a radar for crop and livestock problems</small></div>
+    <nav role="tablist">
+      <button role="tab" id="tab-ask" aria-selected="true" onclick="showTab('ask')">Ask</button>
+      <button role="tab" id="tab-radar" aria-selected="false" onclick="showTab('radar')">Radar</button>
+    </nav>
+  </header>
+  <div id="banner"></div>
+
+  <!-- ASK -->
+  <section id="panel-ask">
+    <div class="card ask-box">
+      <label for="q" id="q-label" style="font-weight:600">Ask your farming question, in any language</label>
+      <textarea id="q" placeholder="ਕਣਕ ਦੇ ਪੱਤੇ ਪੀਲੇ ਪੈ ਰਹੇ ਹਨ · गेहूं की पत्तियां पीली · gehu me peela pan …" style="margin-top:8px"></textarea>
+      <div class="row">
+        <select id="state" aria-label="State"><option value="">All states</option></select>
+        <input type="text" id="crop" list="crops" placeholder="Crop (optional)" aria-label="Crop" style="width:170px">
+        <datalist id="crops"></datalist>
+        <label class="toggle"><input type="checkbox" id="advisor"> Advisor mode</label>
+        <button class="btn" id="ask-btn" onclick="doAsk()" style="margin-left:auto">Ask</button>
+      </div>
+      <div class="chips" id="ask-examples"></div>
+    </div>
+    <div class="result" id="ask-result"></div>
+  </section>
+
+  <!-- RADAR -->
+  <section id="panel-radar" class="hidden">
+    <div class="card">
+      <label for="rq" style="font-weight:600">Describe a crop or livestock problem, in any language</label>
+      <div class="row" style="margin-top:8px">
+        <input type="text" id="rq" placeholder="गाय के शरीर पर गांठें · pink bollworm in cotton …" style="flex:1;font-size:19px;padding:11px 12px">
+        <button class="btn" id="radar-btn" onclick="doRadar()">Watch</button>
+      </div>
+      <div class="chips" id="radar-examples"></div>
+    </div>
+    <div id="radar-result"></div>
+  </section>
+
+  <footer>
+    Answers are real past replies from the <a href="https://data.gov.in" target="_blank" rel="noopener">Kisan Call Centre</a>
+    (Ministry of Agriculture &amp; Farmers Welfare). They are historical and general, and don't replace your local KVK.
+    KisanSaar uses one AI model, <strong>Param 2 Embedding</strong> by BharatGen, and never writes new text.
+    Pesticide list: CIB&amp;RC / DPPQS, updated 31.10.2026. Map: <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet India community</a> (CC BY 4.0).
+    Kisan Call Centre: <strong>1800-180-1551</strong>.
+  </footer>
+</div>
+<div class="tip hidden" id="tip"></div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const title = (s) => String(s || "").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()).replace(/ And /g, " and ");
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const ym = (s) => { const [y, m] = s.split("-"); return `${MONTHS[+m - 1]} ${y}`; };
+const fmt = (n) => Number(n).toLocaleString("en-IN");
+let EX = { ask: [], radar: [] }, STATUS = {}, GEO = null, R = null, RSEL = { t: 0, s: null }, playTimer = null;
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.detail || `Request failed (${r.status})`);
+  return j;
+}
+function showTab(t) {
+  for (const x of ["ask", "radar"]) {
+    $("tab-" + x).setAttribute("aria-selected", x === t);
+    $("panel-" + x).classList.toggle("hidden", x !== t);
+  }
+  if (t === "radar" && !GEO) loadGeo();
+}
+function errBox(el, msg) { el.innerHTML = `<div class="err">${esc(msg)}</div>`; }
+
+async function init() {
+  [EX, STATUS] = await Promise.all([api("/api/examples"), api("/api/status")]);
+  if (STATUS.dev_mode) {
+    $("banner").innerHTML = `<div class="banner dev"><strong>DEV MODE:</strong> vectors come from a spelling-based stand-in, <strong>not Param 2</strong>, so cross-language matching won't work yet. The live model arrives on 16 Dec.</div>`;
+  } else if (STATUS.index_ready && STATUS.questions_embedded < STATUS.questions_total) {
+    $("banner").innerHTML = `<div class="banner dev">Index still building: ${fmt(STATUS.questions_embedded)} of ${fmt(STATUS.questions_total)} past questions searchable.</div>`;
+  }
+  $("ask-examples").innerHTML = EX.ask.map((e, i) => `<button class="chip" title="${esc(e.en)}" onclick="askExample(${i})"><b>${esc(e.lang)}</b>${esc(e.q)}</button>`).join("");
+  $("radar-examples").innerHTML = EX.radar.map((e, i) => `<button class="chip" title="${esc(e.en)}" onclick="radarExample(${i})"><b>${esc(e.lang)}</b>${esc(e.q)}</button>`).join("");
+  const f = await api("/api/filters");
+  $("state").innerHTML += f.states.map((s) => `<option value="${esc(s)}">${esc(title(s))}</option>`).join("");
+  $("crops").innerHTML = f.crops.map((c) => `<option value="${esc(c)}">`).join("");
+  $("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); doAsk(); } });
+  $("rq").addEventListener("keydown", (e) => { if (e.key === "Enter") doRadar(); });
+  $("advisor").addEventListener("change", () => {
+    const a = $("advisor").checked;
+    $("q-label").textContent = a ? "Farmer's question, in English (advisor mode). Pick the farmer's state." : "Ask your farming question, in any language";
+  });
+}
+
+/* ---------------- ASK ---------------- */
+function askExample(i) { const e = EX.ask[i]; $("q").value = e.q; $("state").value = e.state || ""; doAsk(); }
+async function doAsk() {
+  const q = $("q").value.trim(); if (!q) return;
+  const out = $("ask-result"); $("ask-btn").disabled = true;
+  out.innerHTML = `<div class="card muted">Searching past Kisan Call Centre answers…</div>`;
+  try {
+    const r = await api("/api/ask", { q, state: $("state").value || null, crop: $("crop").value.trim() || null, advisor: $("advisor").checked });
+    renderAsk(r);
+  } catch (e) { errBox(out, e.message); }
+  finally { $("ask-btn").disabled = false; }
+}
+function flagHtml(c) {
+  if (!c.safety.length) return "";
+  const red = c.safety.filter((f) => f.severity === "red"), amber = c.safety.filter((f) => f.severity === "amber");
+  const one = (f) => `<div><strong>${esc(f.name)}</strong>: ${esc(f.label)}${f.since ? ` (since ${f.since})` : ""}. ${esc(f.restriction)} ${esc(f.note)}</div>`;
+  let h = "";
+  if (red.length) h += `<div class="flag red"><span class="ic" aria-hidden="true">⛔</span><div><strong>Safety warning:</strong> this answer names a pesticide that is not allowed in India today.${red.map(one).join("")}<div class="small muted">${esc(red[0].source)}</div></div></div>`;
+  if (amber.length) h += `<div class="flag amber"><span class="ic" aria-hidden="true">⚠️</span><div><strong>Check before use:</strong> restricted pesticide.${amber.map(one).join("")}</div></div>`;
+  return h;
+}
+function langTag(c) {
+  if (c.in_your_language) return `<span class="tag">in ${esc(c.lang)}</span>`;
+  return `<span class="tag" title="No agreeing answer was written in ${esc(c.your_language)}">written in ${esc(c.lang)}</span>`;
+}
+function metaLine(c) {
+  const yrs = c.years[0] === c.years[1] ? c.years[0] : `${c.years[0]}–${c.years[1]}`;
+  return `<strong>${fmt(c.agree)}</strong> past KCC answer${c.agree === 1 ? "" : "s"} agree · ${yrs} · ${esc(c.states.join(", "))}${c.crop && c.crop !== "Others" ? " · " + esc(c.crop) : ""}`;
+}
+function renderAsk(r) {
+  const out = $("ask-result");
+  const g = r.glass;
+  const glass = `<details class="card"><summary>Why this answer?</summary>
+    <p class="small muted" style="margin:10px 0">Model calls for this search: <strong>${g.model_calls}</strong> (${esc(g.embedder)}) · ${g.latency_ms ?? "–"} ms ·
+    script detected: ${esc(g.script_detected)} → answers preferred in ${esc(g.answer_language_wanted)}${g.groups ? ` · ${g.answers_grouped} answers grouped into ${g.groups} groups` : ""}</p>
+    <table><thead><tr><th>Matched past question (as logged)</th><th class="num">Similarity</th><th class="num">Times asked</th></tr></thead><tbody>
+    ${g.matched_questions.map((m) => `<tr><td>${esc(m.question)}</td><td class="num">${m.score.toFixed(2)}</td><td class="num">${fmt(m.calls)}</td></tr>`).join("")}
+    </tbody></table>
+    <p class="small muted">Everything after the one embedding is plain code: cosine search, grouping similar answers, counting, Unicode script rules and the official pesticide list.</p></details>`;
+  if (r.no_match) {
+    out.innerHTML = `<div class="card"><div class="answer" style="font-size:19px">No close past answer for this question.</div>
+      <p class="meta">Please call the Kisan Call Centre on <strong>1800-180-1551</strong> or your local KVK. You can also try one of the example questions.</p></div>${glass}`;
+    return;
+  }
+  const c = r.consensus;
+  const notes = r.notes.map((n) => `<div class="small muted">${esc(n)}</div>`).join("");
+  const alts = r.alternatives.map((a, i) => `<div class="card alt" onclick="this.querySelector('.more').classList.toggle('hidden')">
+      <div class="kicker" style="color:var(--ink-2)">Other advice ${i + 1} ${langTag(a)} ${a.safety_level === "red" ? `<span class="tag" style="background:var(--critical-soft);color:var(--critical)">⛔ banned pesticide</span>` : a.safety_level ? `<span class="tag" style="background:var(--warning-soft);color:var(--warning-ink)">⚠ restricted</span>` : ""}</div>
+      <div class="answer">${esc(a.answer)}</div><div class="meta">${metaLine(a)}</div>
+      <div class="more hidden" style="margin-top:8px">${flagHtml(a)}</div></div>`).join("");
+  const members = c.members.length > 1 ? `<details style="margin-top:10px"><summary class="small">See the ${c.members.length} similar answers in this group</summary>
+      <ul class="small">${c.members.map((m) => `<li>${esc(m.answer)} <span class="muted">(${esc(m.lang)}, ×${m.count})</span></li>`).join("")}</ul></details>` : "";
+  out.innerHTML = `${notes}
+    <div class="card consensus">
+      <div class="kicker">✓ Most common advice ${langTag(c)}</div>
+      <div class="answer" id="cons-answer">${esc(c.answer)}</div>
+      <div class="meta">${metaLine(c)}</div>
+      <div class="row"><button class="btn ghost" onclick="copyAnswer(this)">Copy</button>
+        <span class="small muted">"Agree" counts past answers, not distinct experts.</span></div>
+      ${members}
+    </div>
+    ${flagHtml(c)}
+    ${alts}
+    ${glass}`;
+}
+function copyAnswer(btn) {
+  navigator.clipboard.writeText($("cons-answer").textContent).then(() => { btn.textContent = "Copied ✓"; setTimeout(() => (btn.textContent = "Copy"), 1500); });
+}
+
+/* ---------------- RADAR ---------------- */
+async function loadGeo() { GEO = await (await fetch("/web/india_states.geojson")).json(); if (R) drawRadar(); }
+function radarExample(i) { $("rq").value = EX.radar[i].q; doRadar(); }
+async function doRadar() {
+  const q = $("rq").value.trim(); if (!q) return;
+  const out = $("radar-result"); $("radar-btn").disabled = true; stopPlay();
+  out.innerHTML = `<div class="card muted" style="margin-top:16px">Counting matching calls across India…</div>`;
+  try {
+    R = await api("/api/radar", { q });
+    if (!GEO) await loadGeo();
+    const observed = R.national.rate.map((x, t) => (x === null ? -1 : t)).filter((t) => t >= 0);
+    R.observed = observed;
+    const top = R.spikes[0];
+    if (top) { RSEL = { t: R.months.indexOf(`${top.year}-${String(top.month).padStart(2, "0")}`), s: top.key }; }
+    else {
+      let best = observed[observed.length - 1], bv = -1;
+      for (const t of observed) if (R.national.count[t] > bv) { bv = R.national.count[t]; best = t; }
+      RSEL = { t: best, s: null };
+    }
+    const vals = R.rate.flat().filter((x) => x !== null && x > 0).sort((a, b) => a - b);
+    R.vmax = vals.length ? vals[Math.floor(vals.length * 0.98)] || vals[vals.length - 1] : 1;
+    renderRadarShell(); drawRadar();
+  } catch (e) { errBox(out, e.message); }
+  finally { $("radar-btn").disabled = false; }
+}
+function renderRadarShell() {
+  const g = R.glass;
+  $("radar-result").innerHTML = `
+  <div class="radar-grid">
+    <div class="card">
+      <div class="month-ctl">
+        <button class="btn ghost" id="play" onclick="togglePlay()" aria-label="Play months">▶</button>
+        <input type="range" id="month" min="0" max="${R.observed.length - 1}" value="${Math.max(0, R.observed.indexOf(RSEL.t))}" aria-label="Month">
+        <span class="month-label" id="month-label"></span>
+      </div>
+      <div id="map" style="margin-top:8px"></div>
+      <div class="legend"><span>Matching calls per 1,000 calls</span><span class="ramp">${[100,200,300,400,500,600,700].map((s) => `<i style="background:var(--seq-${s})"></i>`).join("")}</span>
+        <span>0 – ${R.vmax.toFixed(1)}+</span><span><span class="sw" style="background:var(--nodata);border:1px solid var(--axis)"></span> no data that month</span>
+        <span><span class="sw" style="border:2px solid var(--critical)"></span> ⚠ spike</span></div>
+      <p class="small muted" style="margin:6px 0 0">This is a replay of history. The data has only 2–4 months per year and ends in 2024.</p>
+    </div>
+    <div class="card">
+      <div class="kicker" style="color:var(--critical)">⚠ Unusual spikes</div>
+      <p class="small muted" style="margin:4px 0 8px">Flagged when a state's rate is ${g.params.z_flag}+ standard deviations above its own recent months, with at least ${g.params.min_count} matching calls.</p>
+      ${R.spikes.length ? `<table><thead><tr><th>State</th><th>Month</th><th class="num">Calls</th><th class="num">per 1,000</th><th class="num">Score</th></tr></thead><tbody>
+      ${R.spikes.slice(0, 12).map((s) => `<tr class="spike-row" onclick="pick('${esc(s.key)}', '${s.year}-${String(s.month).padStart(2, "0")}')"><td>${esc(s.state)}</td><td>${MONTHS[s.month - 1]} ${s.year}</td><td class="num">${s.matches}</td><td class="num">${s.rate.toFixed(1)}</td><td class="num zcell">${s.z.toFixed(1)}</td></tr>`).join("")}
+      </tbody></table>` : `<p class="muted">No month stands out above the state's usual level.</p>`}
+      <p class="small muted" style="margin-top:10px">Model calls: <strong>${g.model_calls}</strong> (${esc(g.embedder)}) · ${fmt(g.matched_calls)} matching calls from ${fmt(g.matched_questions)} distinct questions · similarity ≥ ${R.theta} · ${g.latency_ms} ms</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="row" style="margin-top:0;justify-content:space-between"><strong id="tl-title"></strong>
+      <span class="legend"><span><span class="sw" style="background:var(--bar)"></span> matching calls per 1,000</span><span><span class="sw" style="background:var(--critical)"></span> ⚠ spike</span><span class="muted">gaps = months not in the data</span></span></div>
+    <div id="timeline"></div>
+  </div>
+  <div class="radar-grid">
+    <div class="card"><strong id="drill-title"></strong><div id="drill" class="small" style="margin-top:6px"></div>
+      <button class="btn" style="margin-top:12px" onclick="adviseFromRadar()">What did experts advise for this? →</button>
+      <span class="small muted"> (0 extra model calls)</span></div>
+    <div class="card"><strong>Closest matching past questions</strong>
+      <table style="margin-top:6px"><thead><tr><th>Question (as logged)</th><th class="num">Similarity</th><th class="num">Calls</th></tr></thead>
+      <tbody>${R.examples.map((e) => `<tr><td>${esc(e.question)}</td><td class="num">${e.score.toFixed(2)}</td><td class="num">${e.calls}</td></tr>`).join("")}</tbody></table></div>
+  </div>`;
+  $("month").addEventListener("input", (e) => { RSEL.t = R.observed[+e.target.value]; drawRadar(); });
+}
+function pick(key, m) { RSEL = { s: key, t: R.months.indexOf(m) }; $("month").value = R.observed.indexOf(RSEL.t); drawRadar(); }
+function togglePlay() {
+  if (playTimer) return stopPlay();
+  $("play").textContent = "❚❚";
+  playTimer = setInterval(() => { let i = (R.observed.indexOf(RSEL.t) + 1) % R.observed.length; RSEL.t = R.observed[i]; $("month").value = i; drawRadar(); }, 900);
+}
+function stopPlay() { if (playTimer) clearInterval(playTimer); playTimer = null; if ($("play")) $("play").textContent = "▶"; }
+function colorFor(v) {
+  if (v === null) return "var(--nodata)";
+  const steps = [100, 200, 300, 400, 500, 600, 700];
+  const k = Math.min(steps.length - 1, Math.floor((Math.min(v, R.vmax) / (R.vmax || 1)) * (steps.length - 1) + (v > 0 ? 0.5 : 0)));
+  return `var(--seq-${steps[k]})`;
+}
+function tipShow(e, html) { const t = $("tip"); t.innerHTML = html; t.classList.remove("hidden"); t.style.left = Math.min(e.clientX + 14, innerWidth - 270) + "px"; t.style.top = e.clientY + 14 + "px"; }
+function tipHide() { $("tip").classList.add("hidden"); }
+function drawRadar() {
+  if (!R || !GEO || !$("map")) return;
+  const t = RSEL.t, si = Object.fromEntries(R.states.map((s, i) => [s.key, i]));
+  $("month-label").textContent = ym(R.months[t]);
+  // map: simple equirectangular projection scaled by cos(latitude): fine at India's scale
+  const W = 600, H = 640, lon0 = 68, lon1 = 97.5, lat0 = 6, lat1 = 37.5, kx = Math.cos((22 * Math.PI) / 180);
+  const sx = W / ((lon1 - lon0) * kx), sy = H / (lat1 - lat0), s = Math.min(sx, sy);
+  const P = ([lon, lat]) => `${((lon - lon0) * kx * s).toFixed(1)},${((lat1 - lat) * s).toFixed(1)}`;
+  const ring = (r) => "M" + r.map(P).join("L") + "Z";
+  const pathOf = (g) => (g.type === "Polygon" ? g.coordinates : g.coordinates.flat()).map(ring).join("");
+  $("map").innerHTML = `<svg viewBox="0 0 ${((lon1 - lon0) * kx * s).toFixed(0)} ${((lat1 - lat0) * s).toFixed(0)}" role="img" aria-label="Map of India coloured by matching calls per 1,000 calls in ${ym(R.months[t])}">
+    ${GEO.features.map((f) => {
+      const i = si[f.properties.kcc]; const v = i === undefined ? null : R.rate[i][t]; const sp = i !== undefined && R.flag[i][t];
+      return `<path d="${pathOf(f.geometry)}" fill="${colorFor(v)}" data-k="${esc(f.properties.kcc)}" class="${sp ? "spike" : ""} ${RSEL.s === f.properties.kcc ? "sel" : ""}"></path>`;
+    }).join("")}</svg>`;
+  $("map").querySelectorAll("path").forEach((p) => {
+    const k = p.dataset.k, i = si[k];
+    p.onmousemove = (e) => {
+      const v = i === undefined ? null : R.rate[i][t];
+      tipShow(e, `<strong>${esc(title(k))}</strong> · ${ym(R.months[t])}<br>` + (v === null ? "No data this month" :
+        `${R.count[i][t]} matching of ${fmt(R.total[i][t])} calls<br>${v.toFixed(2)} per 1,000` + (R.z[i][t] !== null ? ` · score ${R.z[i][t].toFixed(1)}` : "") + (R.flag[i][t] ? "<br>⚠ spike" : "")));
+    };
+    p.onmouseleave = tipHide;
+    p.onclick = () => { RSEL.s = RSEL.s === k ? null : k; drawRadar(); };
+  });
+  drawTimeline(si); drill();
+}
+function drawTimeline(si) {
+  const i = RSEL.s ? si[RSEL.s] : undefined;
+  const rate = i === undefined ? R.national.rate : R.rate[i];
+  const count = i === undefined ? R.national.count : R.count[i];
+  const flag = i === undefined ? R.months.map(() => false) : R.flag[i];
+  $("tl-title").textContent = (i === undefined ? "All India" : title(RSEL.s)) + ": matching calls per 1,000 calls";
+  const W = 1000, H = 180, L = 40, B = 22, n = R.months.length;
+  const vmax = Math.max(...rate.filter((x) => x !== null), 0.1);
+  const x = (t) => L + ((W - L - 6) * t) / n, bw = Math.max(2, (W - L - 6) / n - 1), y = (v) => (H - B) - ((H - B - 8) * v) / vmax;
+  let h = `<line x1="${L}" x2="${W}" y1="${H - B}" y2="${H - B}" stroke="var(--axis)"/>`;
+  for (const f of [0.5, 1]) h += `<line x1="${L}" x2="${W}" y1="${y(vmax * f)}" y2="${y(vmax * f)}" stroke="var(--hair)"/><text x="${L - 6}" y="${y(vmax * f) + 4}" text-anchor="end" font-size="11" fill="var(--ink-2)">${(vmax * f).toFixed(1)}</text>`;
+  R.months.forEach((m, t) => { if (m.endsWith("-01") && +m.slice(0, 4) % 2 === 1) h += `<text x="${x(t)}" y="${H - 6}" font-size="11" fill="var(--ink-2)">${m.slice(0, 4)}</text>`; });
+  rate.forEach((v, t) => {
+    if (v === null) return;
+    const top = y(Math.max(v, 0)), hgt = Math.max(1, H - B - top);
+    h += `<rect x="${x(t)}" y="${top}" width="${bw}" height="${hgt}" rx="${Math.min(2, bw / 2)}" fill="${flag[t] ? "var(--critical)" : "var(--bar)"}" ${t === RSEL.t ? 'stroke="var(--ink)" stroke-width="1.5"' : ""} data-t="${t}"/>`;
+    h += `<rect x="${x(t) - 3}" y="0" width="${bw + 6}" height="${H - B}" fill="transparent" data-t="${t}" class="hit"/>`;
+  });
+  $("timeline").innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Timeline">${h}</svg>`;
+  $("timeline").querySelectorAll("rect.hit").forEach((r) => {
+    const t = +r.dataset.t;
+    r.onmousemove = (e) => tipShow(e, `<strong>${ym(R.months[t])}</strong><br>${count[t]} matching calls<br>${(rate[t] ?? 0).toFixed(2)} per 1,000${flag[t] ? "<br>⚠ spike" : ""}`);
+    r.onmouseleave = tipHide;
+    r.onclick = () => { RSEL.t = t; if (R.observed.includes(t)) $("month").value = R.observed.indexOf(t); drawRadar(); };
+  });
+}
+async function drill() {
+  const t = RSEL.t, [y, m] = R.months[t].split("-").map(Number);
+  if (!RSEL.s) { $("drill-title").textContent = `Click a state to see its matching calls for ${ym(R.months[t])}`; $("drill").innerHTML = ""; return; }
+  $("drill-title").textContent = `Matching calls: ${title(RSEL.s)}, ${ym(R.months[t])}`;
+  try {
+    const d = await api(`/api/radar/calls?q=${encodeURIComponent(R.query)}&state=${encodeURIComponent(RSEL.s)}&year=${y}&month=${m}`);
+    $("drill").innerHTML = d.calls.length ? `<table><thead><tr><th>Question (as logged)</th><th>District</th><th class="num">Calls</th><th class="num">Similarity</th></tr></thead><tbody>${d.calls.map((c) => `<tr><td>${esc(c.question)}</td><td>${esc(c.district)}</td><td class="num">${c.calls}</td><td class="num">${c.score.toFixed(2)}</td></tr>`).join("")}</tbody></table>` : `<p class="muted">No matching calls this month.</p>`;
+  } catch (e) { $("drill").textContent = e.message; }
+}
+function adviseFromRadar() {
+  $("q").value = R.query; $("state").value = RSEL.s || ""; showTab("ask"); doAsk();
+}
+init().catch((e) => errBox($("ask-result"), "Could not reach the KisanSaar server: " + e.message));
+</script>
+</body>
+</html>

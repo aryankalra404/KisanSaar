@@ -153,13 +153,18 @@ def calls_for(v: np.ndarray, state: str, year: int, month: int, theta: float | N
     c = idx.calls
     sel = c[(c["state"] == state) & (c["year"] == year) & (c["month"] == month)].copy()
     sel["sim"] = sims[sel["qid"].to_numpy()]
-    sel = sel[sel["sim"] >= theta].sort_values("sim", ascending=False).head(n)
+    sel = sel[sel["sim"] >= theta]
+    agg = (
+        sel.groupby(["qid", "district"]).agg(calls=("sim", "size"), sim=("sim", "first"), crop=("crop", "first"))
+        .reset_index().sort_values(["sim", "calls"], ascending=False).head(n)
+    )
     return [
         {
             "question": idx.questions.at[int(r.qid), "question"],
             "district": _title(r.district),
             "crop": r.crop,
+            "calls": int(r.calls),
             "score": round(float(r.sim), 3),
         }
-        for r in sel.itertuples()
+        for r in agg.itertuples()
     ]
