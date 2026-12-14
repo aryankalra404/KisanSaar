@@ -1,0 +1,207 @@
+id,lang,style,state,crop,problem,query,gloss_en
+e2-001,Hindi,native,UTTAR PRADESH,Wheat,leaf yellowing,गेहूं की पत्तियां पीली पड़ रही हैं क्या करें,"wheat leaves turning yellow, what to do"
+e2-002,Hindi,native,UTTAR PRADESH,Wheat,termite,गेहूं में दीमक लग गई है उपाय बताइए,"termites in wheat, suggest a remedy"
+e2-003,Hindi,native,BIHAR,Paddy,stem borer,धान में तना छेदक कीट का नियंत्रण कैसे करें,how to control stem borer in paddy
+e2-004,Hindi,native,RAJASTHAN,Mustard,aphid,सरसों में माहू कीट लग गया है,aphids in mustard
+e2-005,Hindi,native,MADHYA PRADESH,Soybean,yellow mosaic,सोयाबीन में पीला मोजेक रोग की दवा,medicine for yellow mosaic in soybean
+e2-006,Hindi,native,MADHYA PRADESH,Gram,wilt,चने में उकठा रोग से पौधे सूख रहे हैं,gram plants drying from wilt
+e2-007,Hindi,native,RAJASTHAN,Bovine|Cow|Cattle,lumpy skin disease,गाय के शरीर पर गांठें हो गई हैं और बुखार है,lumps on the cow's body and fever
+e2-008,Hindi,native,HARYANA,Bovine|Buffalo,low milk yield,भैंस दूध कम दे रही है क्या खिलाएं,"buffalo giving less milk, what to feed"
+e2-009,Hindi,native,UTTAR PRADESH,Tomato,wilt,टमाटर के पौधे मुरझा रहे हैं,tomato plants wilting
+e2-010,Hindi,native,UTTAR PRADESH,Brinjal,fruit and shoot borer,बैंगन में फल छेदक कीट का इलाज,treatment for fruit borer in brinjal
+e2-011,Hindi,native,UTTAR PRADESH,Potato,late blight,आलू में झुलसा रोग लग गया है,blight in potato
+e2-012,Hindi,native,UTTAR PRADESH,Sugarcane,red rot,गन्ने में लाल सड़न रोग,red rot in sugarcane
+e2-013,Hindi,native,BIHAR,Maize,fall armyworm,मक्का में फॉल आर्मीवर्म कैसे रोकें,how to stop fall armyworm in maize
+e2-014,Hindi,native,MADHYA PRADESH,Onion,purple blotch,प्याज की पत्तियों पर बैंगनी धब्बे,purple spots on onion leaves
+e2-015,Hindi,native,BIHAR,Paddy,khaira (zinc deficiency),धान की नर्सरी में खैरा रोग,khaira disease in paddy nursery
+e2-016,Hindi,native,HARYANA,Wheat,weed control,गेहूं में खरपतवार नाशक कौन सा डालें,which herbicide to use in wheat
+e2-017,Hindi,native,RAJASTHAN,Green Gram|Moong,whitefly,मूंग में सफेद मक्खी का प्रकोप,whitefly attack in moong
+e2-018,Hindi,native,UTTAR PRADESH,Goat,diarrhoea,बकरी को दस्त लग गए हैं,goat has diarrhoea
+e2-019,Marathi,native,MAHARASHTRA,Cotton,pink bollworm,"कापसावर गुलाबी बोंडअळी आली आहे, काय फवारणी करावी","pink bollworm on cotton, what to spray"
+e2-020,Marathi,native,MAHARASHTRA,Soybean,leaf yellowing,सोयाबीनची पाने पिवळी पडत आहेत,soybean leaves turning yellow
+e2-021,Marathi,native,MAHARASHTRA,Onion,blight,कांद्यावर करपा रोग आला आहे,blight on onion
+e2-022,Marathi,native,MAHARASHTRA,Pigeon pea|Arhar|Tur,pod borer,तुरीवर शेंगा पोखरणारी अळी,pod borer on pigeon pea
+e2-023,Marathi,native,MAHARASHTRA,Pomegranate,bacterial blight,डाळिंबावर तेलकट डाग रोग,oily spot (bacterial blight) on pomegranate
+e2-024,Marathi,native,MAHARASHTRA,Sugarcane,white grub,उसावर हुमणी अळीचा प्रादुर्भाव,white grub in sugarcane
+e2-025,Marathi,native,MAHARASHTRA,Gram,pod borer,हरभऱ्यावर घाटे अळी,pod borer on gram
+e2-026,Marathi,native,MAHARASHTRA,Tomato,leaf miner,टोमॅटोवर नागअळी आली आहे,leaf miner on tomato
+e2-027,Marathi,native,MAHARASHTRA,Chillies,leaf curl,"मिरचीची पाने चुरडत आहेत, बोकड्या रोग",chilli leaves curling
+e2-028,Marathi,native,MAHARASHTRA,Bhindi|Okra,aphids and jassids,भेंडीवर मावा आणि तुडतुडे,aphids and jassids on okra
+e2-029,Marathi,native,MAHARASHTRA,Bovine|Cow,lumpy skin disease,गाईला लम्पी आजार झाला आहे,cow has lumpy disease
+e2-030,Marathi,native,MAHARASHTRA,Maize,fall armyworm,मक्यावर लष्करी अळी,fall armyworm on maize
+e2-031,Marathi,native,MAHARASHTRA,Banana,leaf spot,केळीच्या पानांवर करपा,leaf spot on banana
+e2-032,Marathi,native,MAHARASHTRA,Grape,downy mildew,द्राक्षावर डावणी मिल्ड्यू,downy mildew on grapes
+e2-033,Marathi,native,MAHARASHTRA,Cotton,fertilizer dose,कापसाला खत किती द्यावे,how much fertilizer for cotton
+e2-034,Marathi,native,MAHARASHTRA,Soybean,weed control,सोयाबीनमध्ये तण नियंत्रण कसे करावे,weed control in soybean
+e2-035,Gujarati,native,GUJARAT,Cotton,pink bollworm,કપાસમાં ગુલાબી ઈયળનો ઉપદ્રવ છે શું છાંટવું,"pink bollworm in cotton, what to spray"
+e2-036,Gujarati,native,GUJARAT,Groundnut,fungal disease,મગફળીમાં ફૂગનો રોગ આવ્યો છે,fungal disease in groundnut
+e2-037,Gujarati,native,GUJARAT,Cotton,sucking pests,કપાસમાં ચૂસિયા જીવાતનું નિયંત્રણ,control of sucking pests in cotton
+e2-038,Gujarati,native,GUJARAT,Cumin,blight,જીરામાં કાળીયો રોગ,blight in cumin
+e2-039,Gujarati,native,GUJARAT,Castor,semilooper,એરંડામાં ઘોડિયા ઈયળ,semilooper in castor
+e2-040,Gujarati,native,GUJARAT,Bovine|Cow,lumpy skin disease,ગાયને ગાંઠ વાળો લમ્પી રોગ થયો છે,cow has lumpy disease with lumps
+e2-041,Gujarati,native,GUJARAT,Groundnut,white grub,મગફળીમાં સફેદ ઘૈણ,white grub in groundnut
+e2-042,Gujarati,native,GUJARAT,Wheat,termite,ઘઉંમાં ઉધઈ લાગી છે,termites in wheat
+e2-043,Gujarati,native,GUJARAT,Cotton,leaf reddening,કપાસના પાન લાલ થઈ ગયા છે,cotton leaves have turned red
+e2-044,Gujarati,native,GUJARAT,Onion,thrips,ડુંગળીમાં થ્રીપ્સ,thrips in onion
+e2-045,Gujarati,native,GUJARAT,Pearl Millet|Bajra,ergot,બાજરીમાં ગુંદરિયો રોગ,ergot in pearl millet
+e2-046,Gujarati,native,GUJARAT,Sesame,leaf spot,તલમાં પાનના ટપકાં,leaf spots in sesame
+e2-047,Gujarati,native,GUJARAT,Bovine|Buffalo,mastitis,ભેંસને આઉમાં સોજો છે,buffalo has udder swelling
+e2-048,Gujarati,native,GUJARAT,Mango,mango hopper,આંબામાં મધિયો,hopper in mango
+e2-049,Gujarati,native,GUJARAT,Cumin,powdery mildew,જીરામાં ભૂકી છારો,powdery mildew in cumin
+e2-050,Gujarati,native,GUJARAT,Cotton,fertilizer timing,કપાસમાં ખાતર ક્યારે આપવું,when to give fertilizer to cotton
+e2-051,Punjabi,native,PUNJAB,Wheat,leaf yellowing,ਕਣਕ ਦੇ ਪੱਤੇ ਪੀਲੇ ਪੈ ਰਹੇ ਹਨ,wheat leaves turning yellow
+e2-052,Punjabi,native,PUNJAB,Wheat,yellow rust,ਕਣਕ ਨੂੰ ਪੀਲੀ ਕੁੰਗੀ ਲੱਗ ਗਈ ਹੈ,wheat has yellow rust
+e2-053,Punjabi,native,PUNJAB,Paddy,stem borer,ਝੋਨੇ ਵਿੱਚ ਤਣੇ ਦੀ ਸੁੰਡੀ,stem borer in paddy
+e2-054,Punjabi,native,PUNJAB,Cotton,pink bollworm,ਨਰਮੇ ਉੱਤੇ ਗੁਲਾਬੀ ਸੁੰਡੀ ਦਾ ਹਮਲਾ,pink bollworm attack on cotton
+e2-055,Punjabi,native,PUNJAB,Cotton,whitefly,ਨਰਮੇ ਉੱਤੇ ਚਿੱਟੀ ਮੱਖੀ,whitefly on cotton
+e2-056,Punjabi,native,PUNJAB,Paddy,plant hopper,ਝੋਨੇ ਵਿੱਚ ਬੂਟਿਆਂ ਦੇ ਟਿੱਡੇ,plant hoppers in paddy
+e2-057,Punjabi,native,PUNJAB,Wheat,Phalaris minor (weed),ਕਣਕ ਵਿੱਚ ਗੁੱਲੀ ਡੰਡੇ ਦੀ ਰੋਕਥਾਮ,controlling Phalaris minor in wheat
+e2-058,Punjabi,native,PUNJAB,Paddy,nursery yellowing,ਝੋਨੇ ਦੀ ਪਨੀਰੀ ਪੀਲੀ ਹੋ ਰਹੀ ਹੈ,paddy nursery turning yellow
+e2-059,Punjabi,native,PUNJAB,Bovine|Buffalo,low milk yield,ਮੱਝ ਦਾ ਦੁੱਧ ਘੱਟ ਗਿਆ ਹੈ,buffalo's milk has dropped
+e2-060,Punjabi,native,PUNJAB,Potato,late blight,ਆਲੂ ਨੂੰ ਪਿਛੇਤਾ ਝੁਲਸ ਰੋਗ,late blight in potato
+e2-061,Punjabi,native,PUNJAB,Citrus|Orange,fruit drop,ਕਿੰਨੂ ਦੇ ਫਲ ਡਿੱਗ ਰਹੇ ਹਨ,kinnow fruits are dropping
+e2-062,Punjabi,native,PUNJAB,Wheat,sowing time and varieties,ਕਣਕ ਦੀ ਬਿਜਾਈ ਦਾ ਸਮਾਂ ਅਤੇ ਕਿਸਮਾਂ,wheat sowing time and varieties
+e2-063,Punjabi,native,PUNJAB,Paddy,zinc deficiency,ਝੋਨੇ ਵਿੱਚ ਜ਼ਿੰਕ ਦੀ ਘਾਟ,zinc deficiency in paddy
+e2-064,Punjabi,native,PUNJAB,Sugarcane,termite,ਗੰਨੇ ਵਿੱਚ ਸਿਉਂਕ,termites in sugarcane
+e2-065,Punjabi,native,PUNJAB,Maize,fall armyworm,ਮੱਕੀ ਤੇ ਫ਼ੌਜੀ ਸੁੰਡੀ,fall armyworm on maize
+e2-066,Punjabi,native,PUNJAB,Mustard|rapeseed,aphid,ਸਰ੍ਹੋਂ ਤੇ ਤੇਲਾ,aphid on mustard
+e2-067,Tamil,native,TAMILNADU,Paddy,blast,நெல் பயிரில் குலை நோய் தாக்குதல்,blast attack in paddy
+e2-068,Tamil,native,TAMILNADU,Paddy,leaf folder,நெல்லில் இலை சுருட்டு புழு,leaf folder in paddy
+e2-069,Tamil,native,TAMILNADU,Coconut,rhinoceros beetle,தென்னை மரத்தில் காண்டாமிருக வண்டு,rhinoceros beetle in coconut
+e2-070,Tamil,native,TAMILNADU,Banana,leaf spot,வாழை இலையில் புள்ளி நோய்,leaf spot on banana
+e2-071,Tamil,native,TAMILNADU,Tomato,leaf curl,தக்காளி இலை சுருள் நோய்,tomato leaf curl
+e2-072,Tamil,native,TAMILNADU,Chillies,leaf curl,மிளகாய் இலை சுருட்டல்,chilli leaf curl
+e2-073,Tamil,native,TAMILNADU,Brinjal,fruit borer,கத்தரியில் காய் துளைப்பான்,fruit borer in brinjal
+e2-074,Tamil,native,TAMILNADU,Maize,fall armyworm,மக்காச்சோளத்தில் படைப்புழு,fall armyworm in maize
+e2-075,Tamil,native,TAMILNADU,Bovine|Cow,lumpy skin disease,மாட்டுக்கு தோல் கழலை நோய்,lumpy skin disease in cattle
+e2-076,Tamil,native,TAMILNADU,Groundnut,leaf miner,நிலக்கடலையில் சுருள் பூச்சி,leaf miner in groundnut
+e2-077,Tamil,native,TAMILNADU,Sugarcane,internode borer,கரும்பில் இடைக்கணு புழு,internode borer in sugarcane
+e2-078,Tamil,native,TAMILNADU,Turmeric,rhizome rot,மஞ்சள் பயிரில் கிழங்கு அழுகல்,rhizome rot in turmeric
+e2-079,Tamil,native,TAMILNADU,Black Gram|urd,yellow mosaic,உளுந்தில் மஞ்சள் தேமல் நோய்,yellow mosaic in black gram
+e2-080,Tamil,native,TAMILNADU,Bhindi|Okra,whitefly,வெண்டையில் வெள்ளை ஈ,whitefly on okra
+e2-081,Tamil,native,TAMILNADU,Coconut,rugose whitefly,தென்னையில் சுருள் வெள்ளை ஈ,rugose whitefly on coconut
+e2-082,Tamil,native,TAMILNADU,Paddy,fertilizer dose,நெல்லுக்கு உரம் எவ்வளவு போட வேண்டும்,how much fertilizer for paddy
+e2-083,Telugu,native,ANDHRA PRADESH,Chillies,thrips,మిరపలో తామర పురుగు నివారణ,thrips control in chilli
+e2-084,Telugu,native,ANDHRA PRADESH,Chillies,leaf curl,మిరప ఆకు ముడత,chilli leaf curl
+e2-085,Telugu,native,TELANGANA,Cotton,pink bollworm,పత్తిలో గులాబీ రంగు పురుగు,pink bollworm in cotton
+e2-086,Telugu,native,ANDHRA PRADESH,Paddy,blast,వరిలో అగ్గి తెగులు,blast in paddy
+e2-087,Telugu,native,ANDHRA PRADESH,Paddy,brown plant hopper,వరిలో దోమ పోటు,brown plant hopper in paddy
+e2-088,Telugu,native,TELANGANA,Paddy,stem borer,వరి కాండం తొలుచు పురుగు,paddy stem borer
+e2-089,Telugu,native,TELANGANA,Maize,fall armyworm,మొక్కజొన్నలో కత్తెర పురుగు,fall armyworm in maize
+e2-090,Telugu,native,TELANGANA,Cotton,sucking pests,పత్తిలో రసం పీల్చు పురుగులు,sucking pests in cotton
+e2-091,Telugu,native,ANDHRA PRADESH,Tomato,leaf curl,టమాటా ఆకులు ముడుచుకుపోతున్నాయి,tomato leaves are curling
+e2-092,Telugu,native,ANDHRA PRADESH,Groundnut,tikka leaf spot,వేరుశనగలో ఆకుమచ్చ తెగులు,leaf spot in groundnut
+e2-093,Telugu,native,TELANGANA,Pigeon pea|Arhar|Tur,maruca pod borer,కందిలో మారుకా మచ్చల పురుగు,maruca pod borer in red gram
+e2-094,Telugu,native,TELANGANA,Bovine|Cow,lumpy skin disease,ఆవుకు ముద్ద చర్మ వ్యాధి,lumpy skin disease in cow
+e2-095,Telugu,native,TELANGANA,Turmeric,rhizome rot,పసుపులో దుంప కుళ్ళు,rhizome rot in turmeric
+e2-096,Telugu,native,ANDHRA PRADESH,Mango,mango hopper,మామిడిలో తేనె మంచు పురుగు,hopper in mango
+e2-097,Telugu,native,ANDHRA PRADESH,Citrus|Orange,fruit drop,బత్తాయిలో కాయ రాలడం,fruit drop in sweet orange
+e2-098,Telugu,native,ANDHRA PRADESH,Paddy,fertilizer dose,వరికి ఎరువులు ఎంత వేయాలి,how much fertilizer for paddy
+e2-099,Bengali,native,WEST BENGAL,Paddy,stem borer,ধানে মাজরা পোকার আক্রমণ,stem borer attack in paddy
+e2-100,Bengali,native,WEST BENGAL,Paddy,leaf yellowing,ধানের পাতা হলুদ হয়ে যাচ্ছে,paddy leaves turning yellow
+e2-101,Bengali,native,WEST BENGAL,Potato,late blight,আলুতে নাবি ধসা রোগ,late blight in potato
+e2-102,Bengali,native,WEST BENGAL,Brinjal,fruit and shoot borer,বেগুনে ডগা ও ফল ছিদ্রকারী পোকা,shoot and fruit borer in brinjal
+e2-103,Bengali,native,WEST BENGAL,Jute,hairy caterpillar,পাট গাছে বিছা পোকা,hairy caterpillar on jute
+e2-104,Bengali,native,WEST BENGAL,Mustard|rapeseed,aphid,সর্ষেতে জাব পোকা,aphid on mustard
+e2-105,Bengali,native,WEST BENGAL,Bovine|Cow,lumpy skin disease,গরুর গায়ে গুটি গুটি ফোলা লাম্পি রোগ,lumps all over the cow's body
+e2-106,Bengali,native,WEST BENGAL,Tomato,wilt,টমেটো গাছ ঢলে পড়ছে,tomato plants wilting
+e2-107,Bengali,native,WEST BENGAL,Paddy,sheath blight,ধানে খোলা ধসা রোগ,sheath blight in paddy
+e2-108,Bengali,native,WEST BENGAL,Paddy,brown plant hopper,ধানে বাদামি শোষক পোকা,brown plant hopper in paddy
+e2-109,Bengali,native,WEST BENGAL,Chillies,leaf curl,লঙ্কা গাছের পাতা কুঁকড়ে যাচ্ছে,chilli leaves curling
+e2-110,Bengali,native,WEST BENGAL,Cauliflower,leaf-eating caterpillar,ফুলকপিতে পাতা খেকো পোকা,leaf-eating caterpillar on cauliflower
+e2-111,Bengali,native,WEST BENGAL,POULTRY,Ranikhet (Newcastle) disease,মুরগির রানিক্ষেত রোগ,Ranikhet disease in chickens
+e2-112,Bengali,native,WEST BENGAL,Mango,flower drop,আমের মুকুল ঝরে যাচ্ছে,mango blossoms dropping
+e2-113,Bengali,native,WEST BENGAL,Paddy,fertilizer dose,ধানে কত সার দিতে হবে,how much fertilizer for paddy
+e2-114,Bengali,native,WEST BENGAL,Maize,fall armyworm,ভুট্টায় ফল আর্মিওয়ার্ম,fall armyworm in maize
+e2-115,Kannada,native,KARNATAKA,Arecanut,fruit rot (koleroga),ಅಡಿಕೆಗೆ ಕೊಳೆ ರೋಗ,fruit rot in arecanut
+e2-116,Kannada,native,KARNATAKA,Maize,fall armyworm,ಮೆಕ್ಕೆಜೋಳದಲ್ಲಿ ಸೈನಿಕ ಹುಳು,fall armyworm in maize
+e2-117,Kannada,native,KARNATAKA,Paddy,blast,ಭತ್ತದಲ್ಲಿ ಬೆಂಕಿ ರೋಗ,blast in paddy
+e2-118,Kannada,native,KARNATAKA,Coconut,black-headed caterpillar,ತೆಂಗಿನ ಮರಕ್ಕೆ ಕಪ್ಪು ತಲೆ ಹುಳು,black-headed caterpillar on coconut
+e2-119,Kannada,native,KARNATAKA,Tomato,leaf curl,ಟೊಮೆಟೊ ಎಲೆ ಮುರುಟು ರೋಗ,tomato leaf curl
+e2-120,Kannada,native,KARNATAKA,Ragi,blast,ರಾಗಿಯಲ್ಲಿ ಬೆಂಕಿ ರೋಗ,blast in finger millet
+e2-121,Kannada,native,KARNATAKA,Pigeon pea|Arhar|Tur,pod borer,ತೊಗರಿಯಲ್ಲಿ ಕಾಯಿ ಕೊರಕ,pod borer in red gram
+e2-122,Kannada,native,KARNATAKA,Bovine|Cow,lumpy skin disease,ಹಸುವಿಗೆ ಚರ್ಮ ಗಂಟು ರೋಗ,lumpy skin disease in cow
+e2-123,Kannada,native,KARNATAKA,Onion,thrips,ಈರುಳ್ಳಿಯಲ್ಲಿ ಥ್ರಿಪ್ಸ್ ನುಸಿ,thrips in onion
+e2-124,Kannada,native,KARNATAKA,Pomegranate,bacterial blight,ದಾಳಿಂಬೆಗೆ ದುಂಡಾಣು ಅಂಗಮಾರಿ ರೋಗ,bacterial blight in pomegranate
+e2-125,Kannada,native,KARNATAKA,Sugarcane,white grub,ಕಬ್ಬಿಗೆ ಗೊಣ್ಣೆ ಹುಳು,white grub in sugarcane
+e2-126,Kannada,native,KARNATAKA,Chillies,leaf curl,ಮೆಣಸಿನಕಾಯಿ ಎಲೆ ಮುದುಡು,chilli leaf curl
+e2-127,Kannada,native,KARNATAKA,Cotton,pink bollworm,ಹತ್ತಿಯಲ್ಲಿ ಗುಲಾಬಿ ಕಾಯಿ ಕೊರಕ,pink bollworm in cotton
+e2-128,Kannada,native,KARNATAKA,Banana,leaf spot,ಬಾಳೆಗೆ ಎಲೆ ಚುಕ್ಕೆ ರೋಗ,leaf spot in banana
+e2-129,Kannada,native,KARNATAKA,Coffee,berry borer,ಕಾಫಿ ಕಾಯಿ ಕೊರಕ,coffee berry borer
+e2-130,Kannada,native,KARNATAKA,Paddy,fertilizer dose,ಭತ್ತಕ್ಕೆ ಎಷ್ಟು ಗೊಬ್ಬರ ಹಾಕಬೇಕು,how much fertilizer for paddy
+e2-131,Odia,native,ODISHA,Paddy,stem borer,ଧାନରେ ମାଜରା ପୋକ,stem borer in paddy
+e2-132,Odia,native,ODISHA,Paddy,brown plant hopper,ଧାନରେ ବାଦାମୀ ଗଛ ଫଡ଼ିଙ୍ଗ,brown plant hopper in paddy
+e2-133,Odia,native,ODISHA,Paddy,leaf yellowing,ଧାନ ପତ୍ର ହଳଦିଆ ହେଉଛି,paddy leaves turning yellow
+e2-134,Odia,native,ODISHA,Brinjal,shoot and fruit borer,ବାଇଗଣରେ ଡେମ୍ଫ ଓ ଫଳ ବିନ୍ଧା ପୋକ,shoot and fruit borer in brinjal
+e2-135,Odia,native,ODISHA,Bovine|Cow,lumpy skin disease,ଗାଈର ଚମଡ଼ାରେ ଗଣ୍ଠି ରୋଗ,lumpy skin disease in cow
+e2-136,Odia,native,ODISHA,Tomato,wilt,ଟମାଟୋ ଗଛ ମଉଳି ଯାଉଛି,tomato plants wilting
+e2-137,Odia,native,ODISHA,Groundnut,leaf spot,ଚିନାବାଦାମରେ ପତ୍ର ଦାଗ ରୋଗ,leaf spot in groundnut
+e2-138,Odia,native,ODISHA,Chillies,leaf curl,ଲଙ୍କା ପତ୍ର କୁଞ୍ଚିତ ହେଉଛି,chilli leaves curling
+e2-139,Odia,native,ODISHA,Maize,fall armyworm,ମକାରେ ଫଲ ଆର୍ମିୱର୍ମ,fall armyworm in maize
+e2-140,Odia,native,ODISHA,Paddy,blast,ଧାନରେ ଝଲସା ରୋଗ,blast in paddy
+e2-141,Odia,native,ODISHA,Potato,late blight,ଆଳୁରେ ଝାଉଁଳା ରୋଗ,blight in potato
+e2-142,Odia,native,ODISHA,Paddy,fertilizer dose,ଧାନ ପାଇଁ କେତେ ସାର ଦେବି,how much fertilizer for paddy
+e2-143,Malayalam,native,KERALA,Coconut,rhinoceros beetle,തെങ്ങിന് കൊമ്പൻ ചെല്ലി ആക്രമണം,rhinoceros beetle attack on coconut
+e2-144,Malayalam,native,KERALA,Coconut,bud rot,തെങ്ങിന്റെ കൂമ്പ് ചീയൽ,bud rot in coconut
+e2-145,Malayalam,native,KERALA,Banana,leaf spot,വാഴയിൽ ഇലപ്പുള്ളി രോഗം,leaf spot in banana
+e2-146,Malayalam,native,KERALA,Banana,pseudostem weevil,വാഴയ്ക്ക് തടതുരപ്പൻ പുഴു,pseudostem weevil in banana
+e2-147,Malayalam,native,KERALA,Pepper,quick wilt,കുരുമുളകിന് ദ്രുതവാട്ടം,quick wilt in black pepper
+e2-148,Malayalam,native,KERALA,Paddy,leaf folder,നെല്ലിൽ ഓലചുരുട്ടി പുഴു,leaf folder in paddy
+e2-149,Malayalam,native,KERALA,Paddy,blast,നെല്ലിൽ കുലവാട്ടം രോഗം,blast in paddy
+e2-150,Malayalam,native,KERALA,Bovine|Cow,lumpy skin disease,പശുവിന് ചർമ്മമുഴ രോഗം,lumpy skin disease in cow
+e2-151,Malayalam,native,KERALA,Bitter Gourd,fruit fly,പാവലിൽ കായീച്ച,fruit fly in bitter gourd
+e2-152,Malayalam,native,KERALA,Ginger,rhizome rot,ഇഞ്ചിക്ക് മൂടുചീയൽ,rhizome rot in ginger
+e2-153,Malayalam,native,KERALA,Mango,flower drop,മാവിന്റെ പൂവ് കൊഴിയുന്നു,mango flowers falling
+e2-154,Malayalam,native,KERALA,Coconut,fertilizer dose,തെങ്ങിന് വളം എത്ര ചെയ്യണം,how much fertilizer for coconut
+e2-155,Hindi,romanised,UTTAR PRADESH,Wheat,leaf yellowing,gehu me peela pan aa raha hai,yellowing in wheat
+e2-156,Hindi,romanised,UTTAR PRADESH,Wheat,termite,gehun me deemak ka ilaj,treatment for termites in wheat
+e2-157,Hindi,romanised,BIHAR,Paddy,stem borer,dhan me tana chedak keet,stem borer in paddy
+e2-158,Hindi,romanised,RAJASTHAN,Mustard,aphid,sarso me mahu lag gaya,aphids in mustard
+e2-159,Hindi,romanised,RAJASTHAN,Bovine|Cow,lumpy skin disease,gay ke sharir par ganth ho gayi,lumps on the cow's body
+e2-160,Hindi,romanised,HARYANA,Bovine|Buffalo,low milk yield,bhains ka doodh kam ho gaya,buffalo's milk has dropped
+e2-161,Hindi,romanised,UTTAR PRADESH,Tomato,leaf curl,tamatar ke patte mud rahe hai,tomato leaves curling
+e2-162,Hindi,romanised,UTTAR PRADESH,Potato,late blight,aloo me jhulsa rog,blight in potato
+e2-163,Hindi,romanised,BIHAR,Maize,fall armyworm,makka me sainik keet laga hai,armyworm in maize
+e2-164,Hindi,romanised,MADHYA PRADESH,Gram,wilt,chane me ukhta rog,wilt in gram
+e2-165,Marathi,romanised,MAHARASHTRA,Cotton,pink bollworm,kapasavar gulabi bond ali,pink bollworm on cotton
+e2-166,Marathi,romanised,MAHARASHTRA,Onion,blight,kandyavar karpa rog,blight on onion
+e2-167,Marathi,romanised,MAHARASHTRA,Soybean,leaf yellowing,soybean chi pane pivli padli,soybean leaves turned yellow
+e2-168,Punjabi,romanised,PUNJAB,Wheat,yellow rust,kanak nu pili kungi lag gayi,wheat has yellow rust
+e2-169,Punjabi,romanised,PUNJAB,Cotton,whitefly,narme te chitti makhi,whitefly on cotton
+e2-170,Punjabi,romanised,PUNJAB,Paddy,nursery yellowing,jhone di paniri pili ho rahi,paddy nursery turning yellow
+e2-171,Gujarati,romanised,GUJARAT,Cotton,pink bollworm,kapas ma gulabi iyal,pink bollworm in cotton
+e2-172,Gujarati,romanised,GUJARAT,Groundnut,white grub,magfali ma safed ghain,white grub in groundnut
+e2-173,Tamil,romanised,TAMILNADU,Paddy,blast,nel payiril kulai noi,blast in paddy
+e2-174,Tamil,romanised,TAMILNADU,Coconut,rhinoceros beetle,thennai marathil kandamiruga vandu,rhinoceros beetle in coconut
+e2-175,Telugu,romanised,ANDHRA PRADESH,Chillies,thrips,mirapa lo thamara purugu,thrips in chilli
+e2-176,Telugu,romanised,ANDHRA PRADESH,Paddy,blast,vari lo aggi tegulu,blast in paddy
+e2-177,Bengali,romanised,WEST BENGAL,Paddy,stem borer,dhane majra poka,stem borer in paddy
+e2-178,Bengali,romanised,WEST BENGAL,Potato,late blight,alu te dhosa rog,blight in potato
+e2-179,Hindi,code-mixed,UTTAR PRADESH,Wheat,leaf yellowing,wheat ke leaves yellow ho rahe hai kya spray kare,"wheat leaves turning yellow, what to spray"
+e2-180,Hindi,code-mixed,HARYANA,Cotton,pink bollworm,cotton me pink bollworm control kaise kare,how to control pink bollworm in cotton
+e2-181,Hindi,code-mixed,BIHAR,Paddy,brown plant hopper,paddy me BPH attack hai konsa insecticide,"BPH attack in paddy, which insecticide"
+e2-182,Hindi,code-mixed,UTTAR PRADESH,Tomato,wilt,tomato plant me wilt problem aa rahi hai,wilt problem in tomato plants
+e2-183,Hindi,code-mixed,RAJASTHAN,Bovine|Cow,lumpy skin disease,cow ko lumpy skin disease ho gaya treatment batao,"cow has lumpy skin disease, tell the treatment"
+e2-184,Hindi,code-mixed,BIHAR,Maize,fall armyworm,maize me fall armyworm ka attack,fall armyworm attack in maize
+e2-185,Hindi,code-mixed,RAJASTHAN,Mustard,aphid,mustard me aphid ke liye spray,spray for aphids in mustard
+e2-186,Hindi,code-mixed,MADHYA PRADESH,Soybean,yellow mosaic,सोयाबीन में yellow mosaic virus आ गया,yellow mosaic virus in soybean
+e2-187,Hindi,code-mixed,UTTAR PRADESH,Paddy,blast,धान में blast disease की दवा,medicine for blast in paddy
+e2-188,Hindi,code-mixed,HARYANA,Bovine|Buffalo,low milk yield,buffalo ka milk production kam ho gaya,buffalo's milk production has dropped
+e2-189,Hindi,code-mixed,MADHYA PRADESH,Onion,thrips,onion me thrips control,thrips control in onion
+e2-190,Hindi,code-mixed,UTTAR PRADESH,Chillies,leaf curl,chilli me leaf curl virus ka upay,remedy for leaf curl virus in chilli
+e2-191,Marathi,code-mixed,MAHARASHTRA,Cotton,whitefly,कपाशीवर whitefly आली आहे,whitefly on cotton
+e2-192,Punjabi,code-mixed,PUNJAB,Wheat,weed control,ਕਣਕ ਵਿੱਚ weed control ਲਈ spray,spray for weed control in wheat
+e2-193,Gujarati,code-mixed,GUJARAT,Groundnut,fungal disease,વરસાદ પછી groundnut માં fungus આવ્યો,fungus in groundnut after rain
+e2-194,Hindi,code-mixed,UTTAR PRADESH,Brinjal,fruit borer,brinjal me fruit borer ke liye kya dale,what to apply for fruit borer in brinjal
+e2-195,English,native,HARYANA,Cotton,pink bollworm,pink bolworm in cottn,pink bollworm in cotton
+e2-196,English,native,PUNJAB,Wheat,yellow rust,yelow rust wheat,yellow rust in wheat
+e2-197,English,native,KARNATAKA,Paddy,blast,paddy blast diseas control,paddy blast control
+e2-198,English,native,GUJARAT,Bovine|Cow,lumpy skin disease,lumpy skin cow treatment,treatment for lumpy skin in cows
+e2-199,English,native,ANDHRA PRADESH,Chillies,whitefly,whitefly on chilly,whitefly on chilli
+e2-200,English,native,UTTAR PRADESH,Sugarcane,termite,termite in sugercane,termites in sugarcane
+e2-201,English,native,WEST BENGAL,Potato,late blight,potato late blite,late blight in potato
+e2-202,English,native,HARYANA,Wheat,fertilizer dose,fertiliser dose for wheat,fertilizer dose for wheat
+e2-203,English,native,KARNATAKA,Maize,fall armyworm,fall army worm maize,fall armyworm in maize
+e2-204,English,native,KARNATAKA,Tomato,leaf curl,tomato leaf curl virus,tomato leaf curl virus
+e2-205,English,native,GUJARAT,Groundnut,tikka leaf spot,groundnut tikka disease,tikka disease in groundnut
+e2-206,English,native,KERALA,Coconut,rhinoceros beetle,coconut rhinoceros beetle control,controlling rhinoceros beetle in coconut

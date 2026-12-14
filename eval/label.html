@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KisanSaar · labelling</title>
+<style>
+:root { --page:#f6f7f4; --surface:#fff; --ink:#191919; --ink-2:#5f6360; --hair:#e4e6e1; --brand:#11713a; --brand-soft:#e6f2ea; --no:#dc3c3d; --no-soft:#fdecec; --warn:#fbb315; --warn-soft:#fff6e0; }
+@media (prefers-color-scheme: dark) { :root { --page:#0f110f; --surface:#191919; --ink:#efefef; --ink-2:#a2a6a2; --hair:#303030; --brand:#3fae6a; --brand-soft:#1b2a20; --no-soft:#3a1a1a; --warn-soft:#33280d; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 20px; margin: 4px 0 12px; }
+.kinds { display:flex; flex-wrap:wrap; gap:8px; }
+.kinds button { border:1px solid var(--hair); background:var(--surface); color:var(--ink); border-radius:10px; padding:8px 12px; cursor:pointer; text-align:left; font:inherit; }
+.kinds button[aria-pressed="true"] { border:2px solid var(--brand); }
+.kinds small { display:block; color:var(--ink-2); }
+.card { background:var(--surface); border:1px solid var(--hair); border-radius:14px; padding:16px; margin-top:12px; }
+.prompt { font-size: 24px; font-weight: 600; }
+.hint { color: var(--ink-2); font-size: 14px; margin-top: 4px; }
+.item { font-size: 19px; margin: 6px 0 2px; }
+.detail { color: var(--ink-2); font-size: 14px; white-space: pre-wrap; }
+.row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+.btn { border:1.5px solid var(--hair); background:var(--surface); color:var(--ink); border-radius:10px; padding:9px 16px; font:inherit; font-weight:600; cursor:pointer; }
+.btn.yes[aria-pressed="true"] { background:var(--brand); border-color:var(--brand); color:#fff; }
+.btn.no[aria-pressed="true"] { background:var(--no); border-color:var(--no); color:#fff; }
+.btn.pick[aria-pressed="true"] { background:var(--brand); border-color:var(--brand); color:#fff; }
+.it { border-top:1px solid var(--hair); padding:10px 0; }
+.it.cur { background: var(--brand-soft); margin: 0 -16px; padding: 10px 16px; }
+.ab { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.ab > div { border:1px solid var(--hair); border-radius:10px; padding:12px; font-size:17px; white-space:pre-wrap; overflow-wrap:anywhere; }
+@media (max-width:700px) { .ab { grid-template-columns:1fr; } }
+.muted { color: var(--ink-2); }
+.bar { height: 6px; background: var(--hair); border-radius: 3px; overflow: hidden; margin-top: 8px; }
+.bar i { display:block; height:100%; background: var(--brand); }
+.dev { background:var(--warn-soft); border:1px solid var(--warn); border-radius:10px; padding:8px 12px; margin-bottom:10px; }
+kbd { border:1px solid var(--hair); border-bottom-width:2px; border-radius:4px; padding:0 5px; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>KisanSaar · hand labelling</h1>
+  <div id="dev"></div>
+  <div class="kinds" id="kinds"></div>
+  <div class="row muted" style="font-size:14px">
+    <label><input type="checkbox" id="todo" checked> Only show unjudged</label>
+    <span>Keys: <kbd>y</kbd>/<kbd>n</kbd> relevant or not · <kbd>a</kbd>/<kbd>b</kbd>/<kbd>t</kbd> pick A, B or tie · <kbd>j</kbd>/<kbd>k</kbd> next / previous item · <kbd>Backspace</kbd> clear</span>
+  </div>
+  <div id="main"></div>
+</div>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let KIND = null, T = null, groups = [], gi = 0, ii = 0;
+
+async function loadKinds() {
+  const k = await (await fetch("/api/kinds")).json();
+  $("dev").innerHTML = k.dev_mode ? `<div class="dev"><strong>DEV MODE:</strong> these items come from the stand-in, not Param 2. Judgements go to ${esc(k.folder)} and are never reported.</div>` : "";
+  $("kinds").innerHTML = k.kinds.map((x) => `<button aria-pressed="${x.kind === KIND}" onclick="openKind('${x.kind}')"><strong>${esc(x.kind.toUpperCase())}</strong> ${x.judged}/${x.items}<small>${esc(x.title)}</small></button>`).join("");
+  if (!KIND) { const first = k.kinds.find((x) => x.items > x.judged) || k.kinds[0]; openKind(first.kind); }
+}
+async function openKind(kind) {
+  KIND = kind; T = await (await fetch(`/api/tasks/${kind}`)).json();
+  const by = new Map();
+  for (const it of T.items) { if (!by.has(it.group)) by.set(it.group, []); by.get(it.group).push(it); }
+  groups = [...by.values()];
+  if ($("todo").checked) { const g = groups.findIndex((g) => g.some((i) => !(i.key in T.labels))); gi = g < 0 ? 0 : g; } else gi = 0;
+  ii = Math.max(0, groups[gi] ? groups[gi].findIndex((i) => !(i.key in T.labels)) : 0);
+  loadKinds(); draw();
+}
+function draw() {
+  if (!groups.length) { $("main").innerHTML = `<div class="card muted">No items yet. Run the eval script first (see the README's evaluation section).</div>`; return; }
+  const g = groups[gi], done = T.items.filter((i) => i.key in T.labels).length;
+  const head = `<div class="row" style="justify-content:space-between"><span class="muted">${gi + 1} / ${groups.length} · ${done} of ${T.items.length} judged</span>
+    <span><button class="btn" onclick="move(-1)">← Previous</button> <button class="btn" onclick="move(1)">Next →</button></span></div>
+    <div class="bar"><i style="width:${(100 * done) / Math.max(1, T.items.length)}%"></i></div>`;
+  const it0 = g[0];
+  let body = `<div class="prompt">${esc(it0.prompt)}</div>${it0.hint ? `<div class="hint">${esc(it0.hint)}</div>` : ""}`;
+  if (T.type === "pairwise") {
+    const v = T.labels[it0.key];
+    body += `<p class="muted" style="margin:12px 0 6px">Which answer would help this farmer more? (Safe, correct and specific beats long.)</p>
+      <div class="ab"><div><strong>A</strong><br>${esc(it0.A)}</div><div><strong>B</strong><br>${esc(it0.B)}</div></div>
+      <div class="row">${["A", "B", "tie"].map((x) => `<button class="btn pick" aria-pressed="${v === x}" onclick="set('${esc(it0.key)}', '${x}')">${x === "tie" ? "Tie / can't tell" : x + " is better"}</button>`).join("")}</div>`;
+  } else {
+    body += g.map((it, j) => {
+      const v = T.labels[it.key];
+      return `<div class="it ${j === ii ? "cur" : ""}" onclick="ii=${j};draw()"><div class="item">${it.rank ? it.rank + ". " : ""}${esc(it.item)}</div>
+        ${it.detail ? `<div class="detail">${esc(it.detail)}</div>` : ""}
+        <div class="row"><button class="btn yes" aria-pressed="${v === true}" onclick="event.stopPropagation();set('${esc(it.key)}', true)">✓ Relevant</button>
+          <button class="btn no" aria-pressed="${v === false}" onclick="event.stopPropagation();set('${esc(it.key)}', false)">✗ Not relevant</button>
+          ${it.score !== undefined ? `<span class="muted" style="font-size:13px">similarity ${it.score}</span>` : ""}</div></div>`;
+    }).join("");
+  }
+  $("main").innerHTML = head + `<div class="card">${body}</div>`;
+}
+let saving = Promise.resolve();
+function set(key, value) {
+  T.labels[key] = value; if (value === null) delete T.labels[key];
+  // move on at once (fast keying), save in the background, strictly in order
+  const kind = KIND;
+  saving = saving.then(() => fetch(`/api/label/${kind}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key, value }) })
+    .then((r) => { if (!r.ok) throw new Error(r.status); }))
+    .catch((e) => alert("Could not save a judgement (" + e.message + "). Reload and check."))
+    .then(loadKinds);
+  if (value === null) return draw();
+  const g = groups[gi];
+  if (T.type === "pairwise") return move(1);
+  if (ii < g.length - 1) ii++; else if (g.every((i) => i.key in T.labels)) return move(1);
+  draw();
+}
+function move(d) {
+  let n = gi;
+  do { n = (n + d + groups.length) % groups.length; } while ($("todo").checked && n !== gi && groups[n].every((i) => i.key in T.labels));
+  gi = n; ii = Math.max(0, groups[gi].findIndex((i) => !(i.key in T.labels))); draw();
+}
+document.addEventListener("keydown", (e) => {
+  if (!groups.length || e.target.tagName === "INPUT") return;
+  const g = groups[gi], it = T.type === "pairwise" ? g[0] : g[ii];
+  const k = e.key.toLowerCase();
+  if (T.type === "binary" && (k === "y" || k === "1")) set(it.key, true);
+  else if (T.type === "binary" && (k === "n" || k === "0")) set(it.key, false);
+  else if (T.type === "pairwise" && k === "a") set(it.key, "A");
+  else if (T.type === "pairwise" && k === "b") set(it.key, "B");
+  else if (T.type === "pairwise" && k === "t") set(it.key, "tie");
+  else if (k === "backspace") set(it.key, null);
+  else if (k === "j" || k === "arrowdown") { if (ii < g.length - 1) { ii++; draw(); } else move(1); }
+  else if (k === "k" || k === "arrowup") { if (ii > 0) { ii--; draw(); } else move(-1); }
+  else return;
+  e.preventDefault();
+});
+loadKinds();
+</script>
+</body>
+</html>

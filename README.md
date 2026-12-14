@@ -67,11 +67,16 @@ Everything after the embedding is plain code: cosine search, grouping, counting,
 *Results pending.* Protocol and tables: [docs/EVALUATION.md](docs/EVALUATION.md).
 
 - **E1** retrieval on 2,000 held-out rows vs BM25, cross-lingual and split by language
-- **E2** human test set in 8+ languages
+- **E2** human test set: 206 questions in 10 Indian languages plus romanised, code-mixed and misspelt English
 - **E3** consensus vs top-1
 - **E4** latency and calls per request
 - **E5** failures
 - **E6** radar backtest on real outbreaks: lumpy skin disease 2022, pink bollworm 2021–23, and more
+- **Threshold tuning:** the radar and no-match thresholds are set from hand judgements, not guessed
+
+All hand judging happens on a small local page (`python -m eval.label_server`). E3 is blind: judges see answers A and B in random order.
+
+**Disclosure:** the E2 test questions were drafted with an AI assistant (outside the product) and checked by native speakers on the team. No AI tool judged any result.
 
 ## Data and credits
 
@@ -87,7 +92,7 @@ Everything after the embedding is plain code: cosine search, grouping, counting,
 - Script ≠ language. Devanagari is split into Hindi and Marathi by state.
 - Some states (Odisha, Karnataka) mostly logged English answers, and low-resource languages may have few.
 - The radar signal is thin in the 1M-row copy (e.g. only 29 keyword hits for "lumpy"). It also holds **only 2–4 whole months per year** (e.g. 2022 = Feb, Apr, Sep, Oct), so Sep 2021 (pink bollworm), May 2020 (locust) and Jul 2018 (fall armyworm) are missing. We add official data.gov.in rows for the showcase states and months. The data ends in 2024, so the radar replays history rather than showing today.
-- The safety flag is rule-based and can miss unusual spellings.
+- The safety flag is rule-based and can miss unusual spellings. A check over real answers found 38 common misspellings (e.g. "trizophos", "melathion"), which are now on the list; `eval/e5_failures.py` finds more.
 - The API ends at 6 pm IST on 17 Dec. After that, the live demo answers cached queries.
 
 ## Run it
@@ -109,7 +114,7 @@ python -m pipeline.warm_cache   # MC-4: cache every example / demo / test query
 uvicorn app.main:app --port 8000   # open http://localhost:8000
 ```
 
-Evaluation: `python -m eval.e1_retrieval`, `python -m eval.e4_system`, `python -m eval.e6_backtest` (tables are written to `eval/results/`).
+Evaluation: see the run order at the top of [docs/EVALUATION.md](docs/EVALUATION.md). Tables are written to `eval/results/` and hand judgements to `eval/labels/`.
 
 Without the API key, prefix the commands with `KISANSAAR_DEV_EMBED=1` to use a hashing stand-in (not a model, not cross-lingual). The page then shows a DEV MODE banner, and results go to the git-ignored `eval/results/dev/`.
 

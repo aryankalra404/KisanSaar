@@ -64,3 +64,6 @@ logs/
 
 # ---- Dev-mode evaluation output (stand-in vectors, never reported) ----
 eval/results/dev/
+
+# ---- Dev-mode labelling tasks (stand-in results, never reported) ----
+eval/labels/dev/
