@@ -61,9 +61,9 @@ For each known event, run problem watch over the historical data **as if live** 
 
 | Event | Region | Official report (source) | First radar flag | Keyword count | Semantic count | Precision (sample) |
 |---|---|---|---|---|---|---|
-| Lumpy skin disease 2022 | Rajasthan, Gujarat | TBD | — | — | — | — |
-| Pink bollworm 2021–23 | Punjab, Haryana | TBD | — | — | — | — |
-| Locust 2020 *(check it is in the data)* | Rajasthan | TBD | — | — | — | — |
-| Fall armyworm 2018–19 *(check)* | Karnataka | TBD | — | — | — | — |
+| Lumpy skin disease 2022 | Rajasthan, Gujarat | Gujarat May 2022 · Rajasthan Aug 2022 ([PREP §1](PREP.md#1-official-dates-for-the-e6-radar-backtest)) | — | — | — | — |
+| Pink bollworm 2021–23 | Punjab, Haryana | Sep 2021 (first found 2018) ([PREP §1](PREP.md#1-official-dates-for-the-e6-radar-backtest)) | — | — | — | — |
+| Locust 2020 *(check it is in the data)* | Rajasthan | May 2020 (first sightings 11 Apr) ([PREP §1](PREP.md#1-official-dates-for-the-e6-radar-backtest)) | — | — | — | — |
+| Fall armyworm 2018–19 *(check)* | Karnataka | Jul 2018, ICAR alert 30 Jul ([PREP §1](PREP.md#1-official-dates-for-the-e6-radar-backtest)) | — | — | — | — |
 
 **Caveat:** the HF copy is thin for this (only 29 keyword hits for "lumpy"). Say which rows came from the extra data.gov.in pull, and report low-n events honestly.
