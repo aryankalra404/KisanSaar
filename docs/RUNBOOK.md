@@ -88,7 +88,7 @@ python -m pipeline.deploy_space <hf-user>/KisanSaar <hf-user>/kisansaar-index
   - There is no key in git history (`git log -p | grep -i "PARAM2_API_KEY="` shows only the empty example).
   - Fresh-clone run steps work.
   - The repo is visible to the judges.
-- [ ] Record the 2-minute demo on cached queries.
+- [ ] Record the 2-minute demo on cached queries: `python -m eval.pick_demo` picks the questions, and [DEMO.md](DEMO.md) has the script.
 - [ ] **Submit by 17:30.** Don't wait until 17:59.
 
 ## If something breaks

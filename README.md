@@ -127,6 +127,6 @@ Without the API key, prefix the commands with `KISANSAAR_DEV_EMBED=1` to use a h
 
 ## Repo
 
-[PLAN.md](PLAN.md) (the living plan) · [docs/RUNBOOK.md](docs/RUNBOOK.md) (API-day steps) · [docs/MODEL_CALLS.md](docs/MODEL_CALLS.md) · [docs/EVALUATION.md](docs/EVALUATION.md) · [official problem statement (PDF)](docs/BharatGen_Problem_Statement.pdf) · [CLAUDE.md](CLAUDE.md) (notes for coding agents)
+[PLAN.md](PLAN.md) (the living plan) · [docs/RUNBOOK.md](docs/RUNBOOK.md) (API-day steps) · [docs/DEMO.md](docs/DEMO.md) (2-minute demo) · [docs/MODEL_CALLS.md](docs/MODEL_CALLS.md) · [docs/EVALUATION.md](docs/EVALUATION.md) · [official problem statement (PDF)](docs/BharatGen_Problem_Statement.pdf) · [CLAUDE.md](CLAUDE.md) (notes for coding agents)
 
 **Licence:** to be decided. The data stays under its own terms.
