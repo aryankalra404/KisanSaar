@@ -9,7 +9,7 @@ The only AI model inside the product is **Param 2 Embedding**, used three ways: 
 
 ## The problem
 
-- About 45% of India's workforce works in farming *(source to be cited)*.
+- About 46% of India's workforce works in farming (46.1% in 2023-24, Periodic Labour Force Survey, as reported in the [Economic Survey 2024-25](https://www.downtoearth.org.in/agriculture/economic-survey-2025-employment-increased-in-agriculture-sector-decreased-in-manufacturing-and-services)).
 - Since 2004, the **Kisan Call Centre (KCC)** has answered tens of millions of farmer calls. Each call logs the question (usually typed in English) and the expert's answer, **often in the farmer's own language**.
 - This is a huge expert answer bank, and a record of which problems hit which districts when. Nobody can search it, because farmers ask in Punjabi, Hindi or Marathi while the logged questions are in English.
 
@@ -45,9 +45,10 @@ flowchart LR
   QE --> R[Radar: matches by region × month<br/>÷ call volume → z-score spikes]
   V --> S
   V --> R
+  V --> W[What's new: group a state-month's calls<br/>vs same season before · 0 calls]
 ```
 
-Everything after the embedding is plain code: cosine search, grouping, counting, z-scores and Unicode rules. Details: [PLAN.md § How it works](PLAN.md#4-how-it-works).
+Everything after the embedding is plain code: cosine search, grouping, counting, z-scores and Unicode rules. "What's new" and every hand-off between tabs reuse stored vectors, so they make no model calls. Details: [PLAN.md § How it works](PLAN.md#4-how-it-works).
 
 ## Model calls
 
@@ -55,8 +56,8 @@ Everything after the embedding is plain code: cosine search, grouping, counting,
 
 | ID | Call | When | Count |
 |---|---|---|---|
-| MC-1 | embed KCC questions | offline index build | once per row |
-| MC-2 | embed KCC answers | offline index build | once per row |
+| MC-1 | embed KCC questions | offline index build | once per unique question (220k) |
+| MC-2 | embed KCC answers | offline index build | once per unique answer (264k) |
 | MC-3 | embed user text (Ask, advisor, radar) | per request | **1** (0 if cached) |
 | MC-4 | embed example, demo and test queries | offline cache and evaluation | once per query |
 | MC-5 | API smoke test (about 30 fixed probe texts) | once, at the start of the API window | ~30 requests |
