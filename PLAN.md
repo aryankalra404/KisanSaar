@@ -30,6 +30,8 @@ KisanSaar uses Param 2 Embedding three ways:
 
 **Two main pillars, equally important: Ask and Radar.**
 
+**Build status (15 Dec):** every feature below is built and runs end to end on the dev stand-in. Ask (1–4), Radar (5–9), safety flag (10), glass box (11), advisor mode (12), emerging issues as the "What's new" tab (13) and recency (14) are all in. What's left needs the API window: real Param 2 vectors, tuned thresholds and the evaluation numbers. See [docs/RUNBOOK.md](docs/RUNBOOK.md).
+
 ### P0: Ask
 1. **Ask box, any language.** Large text, mobile-first, clickable example questions in about 8 languages.
 2. **Semantic search.** Embed the query with Param 2 (1 call) and find the top ~40 past KCC questions by cosine similarity.
@@ -66,7 +68,7 @@ KCC parquet (+ data.gov.in rows) ─► clean + dedupe ─► Param2 embed │  
                                                                     │  Emerging: stored vectors (0 calls) ─► cluster ─► share jump
 ```
 
-- **Stack (default):** Python + FastAPI. numpy cosine search (FAISS `IndexFlatIP` above about 300k rows). pandas + pyarrow. One HTML page with plain JS + Tailwind (CDN). A light map library with an India state GeoJSON (credit the source). Deploy on Hugging Face Spaces, with Render as the fallback. Streamlit only if desperate.
+- **Stack (as built):** Python + FastAPI. numpy cosine search over float16 vectors, scored in float32 chunks (no FAISS so far: a whole Ask request took about 30 ms (p50) with 512-dim stand-in vectors; recheck with Param 2's dimension in E4). pandas + pyarrow. One plain HTML/CSS/JS page with no CDN, so it works offline. The map is hand-drawn SVG from the DataMeet state GeoJSON (CC BY 4.0). Deployed as a Hugging Face Space (Docker) that downloads the index from a private dataset repo.
 - **Embedding job:** batched, resumable (checkpoint every N rows), retries with backoff, running in the background from hour 1. Embed questions first. The radar needs only question vectors, and Ask needs answers too.
 - **Corpus split:** the radar needs *dense* coverage of showcase states and years, so embed all their cleaned questions. Ask can use a stratified sample (every state, script and the top 150 crops). Size it by measured throughput: 30k / 100k / 250k+.
 - **Consensus:** greedy grouping of answer vectors by cosine ≥ τ (fallback: agglomerative clustering). Weight each group by its dedupe counts. The representative is the group medoid, with the user's script preferred. τ is tuned on a small dev set. If grouping is noisy, show the top 3 answers with agreement counts. If the top similarity is too low, show "no close match, call KCC" instead.
@@ -86,6 +88,7 @@ KCC parquet (+ data.gov.in rows) ─► clean + dedupe ─► Param2 embed │  
   - Sectors: about 776k Agriculture, 205k Horticulture, 9.6k Animal Husbandry, 1.8k Fisheries.
   - Examples: *"ASKING ABOUT ATTACK OF WILT IN GARLIC"* → a Marathi answer; *"Fertilizer dose information of Sesame"* → Gujarati; *"Asking about tuberose seedrate"* → Tamil.
 - **Official sources (cite in the README):** **AIKosh** ("Kisan Call Centre (KCC) transcripts of farmers' queries and answers"), the **data.gov.in** KCC transcripts catalogue and API, and KCC-CHAKSHU (ICAR). Publisher: Ministry of Agriculture & Farmers Welfare / KCC.
+- **Found in the build (14 Dec):** the HF copy holds only 2–4 whole months per year (2009–2024), e.g. 2022 = Feb, Apr, Sep, Oct. Of the E6 reference months only Sep 2022 (lumpy) exists. The radar baseline therefore uses each state's previous *observed* months and shows missing months as gaps. The data.gov.in pull below is now required for E6, not optional. It is written: `python -m pipeline.datagov probe` then `pull` (resource `cef25fe2-9231-4128-8aec-2c948fedd43f`, the official KCC transcripts with the same 12 fields). It saves one file per state-month, and `clean.py` uses a pulled month *instead of* the HF rows for that month, so nothing is counted twice. The embed job carries old vectors over by text, so adding rows only embeds the new texts. Tested offline against a fake API; not yet run against the real one (needs our key).
 - **Radar data risk (be honest about it):** the HF copy is 1M rows over 15 years, so the signal is thin. "lumpy" has only **29 keyword hits**. Plan: during the build window, **pull extra KCC rows for the showcase states and years from the data.gov.in KCC API** (it needs a free data.gov.in API key, which is not a model; keep it in `.env`). Doubt Q6 below.
 - **Safety list:** the banned and restricted pesticides from DPPQS / CIB&RC (ppqs.gov.in; APEDA FarmerConnect also lists them). Hand-make a CSV of names, status and common spellings, including Indian-script spellings.
 - **Profiling (2,500 random rows, 14 Dec, estimates):**
@@ -159,10 +162,10 @@ The rules say *"You may plan your idea and sketch your design before the start. 
 ## 9. Submission (by 5:30 pm on 17 Dec)
 
 - [ ] One link, submitted once by the team leader: code + README (with every model call) + evaluation + demo link
-- [ ] `grep` finds model calls only in the Param 2 client. There are no STT/TTS/translate/LLM imports or browser speech APIs.
+- [ ] `grep -rnE "embed_texts|Param2Client|embed_query|query_vectors" app pipeline eval` finds exactly the call sites in docs/MODEL_CALLS.md. There are no STT/TTS/translate/LLM imports or browser speech APIs.
 - [ ] No API key in git history
 - [ ] Evaluation tables come from scripts. "Results pending" is left only where it's true.
-- [ ] README status banner updated. Run steps tested from a fresh clone.
+- [ ] README status banner updated. Run steps tested from a fresh clone (done on the stand-in, 15 Dec; repeat with Param 2).
 - [ ] The deployed demo works on cached queries with the API key unset
 - [ ] Repo visible to the judges (check in a private window)
 
